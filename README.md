@@ -118,7 +118,7 @@ python download_optional_models.py --group all
 * **`3: [Inpaint]`**: Right-click the Zone 2 `LoadImage` → **Open in MaskEditor**, paint your mask, save, and switch to `3: [Inpaint]`.
 
 ### C. Optional 8-Step Speed / Turbo LoRAs
-The default workflow uses **20 steps** (`CFG 1.0`, `euler / simple`) so it works cleanly with any standard FLUX.1 model out of the box. If you add an 8-step distillation/turbo LoRA into Zone 1 `Power Lora Loader`, simply lower Zone 3 `KSampler` steps to `8` (and Zone 5 `UltimateSDUpscale` steps to `8`).
+The default workflow uses **20 steps** (`CFG 1.0`, `euler / simple`) so it works cleanly with any standard FLUX.1 model out of the box. If you want ~2.5x faster draft previews, drop any FLUX 8-step distillation/turbo LoRA into Zone 1 `Power Lora Loader` (follow that LoRA's recommended strength — typically `0.125–0.15` for Hyper-style LoRAs to avoid over-saturation) and lower Zone 3 `KSampler` steps to `8` (and Zone 5 `UltimateSDUpscale` steps to `8`).
 
 ### D. Troubleshooting
 * **Missing-file error when enabling Zone 4 or Zone 5**: Run `python download_optional_models.py --list` to see which optional model is missing in `ComfyUI/models/`, or pick an already-installed detector/model in that node's dropdown.

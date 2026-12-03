@@ -28,6 +28,8 @@ Select **any FLUX.1 model** (`.safetensors` or `.gguf`), install the custom node
 4. **`4: [External Image]`** — Runs your enabled detailers/upscaler on any external image loaded in Zone 2 `LoadImage`.
 
 > **Zone 4-5 (Optional NSFW Anatomy / Custom Detailer):** Ships bypassed as a clean custom slot so first runs never error. To refine specialized anatomy or custom targets, drop your preferred YOLO bbox model into `models/ultralytics/bbox/`, select it in Zone 4-5's detector node, and toggle `Zone 4-5` ON.
+>
+> **Optional 8-Step Speed / Turbo LoRA Tip:** The workflow ships at **20 steps** (`CFG 1.0`, `euler / simple`) so it works cleanly with any standard FLUX.1 model out of the box. For ~2.5x faster draft previews, drop any FLUX 8-step distillation/turbo LoRA into Zone 1 `Power Lora Loader` (follow that LoRA's recommended strength — typically `0.125–0.15` for Hyper-style LoRAs to avoid over-saturation) and lower Zone 3 `KSampler` (and Zone 5 `UltimateSDUpscale`) to **8 steps**.
 
 ![Stage 1 Draft vs Stage 3 Polish Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/showcase_1_preview_vs_polish.png)
 
