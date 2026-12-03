@@ -94,7 +94,7 @@ python download_optional_models.py --group all
 | **detailers (Zone 4-0)** | `sam_vit_b_01ec64.pth` | `sams/` | [Meta Segment Anything](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth) |
 | **detailers (Zone 4-1)** | `face_yolov8m.pt` | `ultralytics/bbox/` | [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt) |
 | **detailers (Zone 4-3)** | `hand_yolov8s.pt` | `ultralytics/bbox/` | [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt) |
-| **Zone 4-2 / 4-4 / 4-5** | `Eyeful_v2-Paired.pt`, `foot-yolov8x-v20.pt`, or any custom YOLO bbox | `ultralytics/bbox/` | Optional community detectors (Impact Pack / Civitai) |
+| **Zone 4-2 / 4-4 / 4-5** | `Eyeful_v2-Paired.pt`, `foot-yolov8x-v20.pt`, or specialized NSFW anatomy / custom YOLO bbox | `ultralytics/bbox/` | Optional community detectors (Impact Pack / Civitai) |
 | **upscaler (Zone 5)** | `RealESRGAN_x2.pth` | `upscale_models/` | [ai-forever/Real-ESRGAN](https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth) |
 
 ---
@@ -107,6 +107,7 @@ python download_optional_models.py --group all
 3. **Instant Save (`Mode 2: Instant Save`)**: When a draft looks great as-is, switch to `2: [Instant Save]` and click **Queue Prompt** once. It skips sampling and detailers in `0.00s` and saves directly as `FLUX_Pro_Studio_*.png`.
 4. **Selective Polish (`Mode 3: Polish & Save`)**: If only the face, eyes, or hands need fixing (or you want a 1.5x upscale):
    - In **Zone 3 → Selective Zone Switch**, enable only the Zone 4 / Zone 5 groups you want (and **Zone 4-0: SAM Masking** if you have `sam_vit_b_01ec64.pth` for contour masks).
+   - **Zone 4-5 (Optional Custom / NSFW Anatomy Detailer)**: Ships bypassed with a clean default detector (`face_yolov8m.pt`) so first runs never fail. To refine specialized NSFW anatomy or custom targets, drop your preferred YOLO bbox model into `ComfyUI/models/ultralytics/bbox/`, select it in Zone 4-5's detector node, and toggle `Zone 4-5` **ON** in Selective Zone Switch.
    - Switch the 4-Stage switch to `3: [Polish & Save]` and click **Queue Prompt**.
    - Compare Left (Stage 1 Draft) vs. Right (Polished Output) in **Zone 6 → Live A/B Slider Comparer**.
 5. **External Image Polish (`Mode 4: External Image`)**: Load any existing image in **Zone 2 → Source / External Image**, enable the desired Zone 4 / Zone 5 groups, set the switch to `4: [External Image]`, and queue.
