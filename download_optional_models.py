@@ -84,11 +84,11 @@ MODELS: list[ModelSpec] = [
 ]
 
 SPECIALIZED_DETECTOR_NOTE = (
-    "Note on optional community detectors (Zone 4-2 Eyes / 4-4 Feet / 4-5 Custom):\n"
+    "Note on optional community detectors (Zone 4-2 Eyes / 4-4 Feet / 4-5 Optional NSFW Anatomy & Custom):\n"
     "  Community detectors such as Eyeful_v2-Paired.pt, foot-yolov8x-v20.pt, or any\n"
-    "  custom YOLO bbox model are optional and not mirrored by this script. You can\n"
-    "  install them via ComfyUI Manager / Impact Pack into models/ultralytics/bbox/,\n"
-    "  or pick any installed detector inside those Zone 4 nodes."
+    "  specialized NSFW anatomy / custom YOLO bbox model are optional and not mirrored\n"
+    "  by this script. Install them into models/ultralytics/bbox/, or pick any installed\n"
+    "  detector inside those Zone 4 nodes."
 )
 
 

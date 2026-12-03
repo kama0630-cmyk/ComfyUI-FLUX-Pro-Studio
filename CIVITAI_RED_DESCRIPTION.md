@@ -24,8 +24,10 @@ Select **any FLUX.1 model** (`.safetensors` or `.gguf`), install the custom node
 ### 1. 4-Stage Fast Preview & Selective Polish (`FluxStudioPreviewPolishSwitch`)
 1. **`1: [Fast Preview] Draft Roll`** — Runs Stage 1 sampling only (`20 steps`, `CFG 1.0`, `euler / simple`, `FluxGuidance 3.5`, `FLUX Detail Daemon`), caches the draft in RAM, and blocks downstream detailers & disk saving so `output/` stays clean.
 2. **`2: [Instant Save]`** — Skips Stage 1 sampling and detailers in `0.00s` and saves the RAM-cached draft immediately.
-3. **`3: [Polish & Save]`** — `0.00s` skips Stage 1 and runs **only** the `Zone 4-0..4-5` Detailers (SAM / Face / Eyes / Hands / Feet / Optional Custom YOLO) or `Zone 5` 1.5x Full-Frame Refiner + Quality Master Finisher you toggled ON.
+3. **`3: [Polish & Save]`** — `0.00s` skips Stage 1 and runs **only** the `Zone 4-0..4-5` Detailers (SAM / Face / Eyes / Hands / Feet / Optional NSFW Anatomy & Custom YOLO) or `Zone 5` 1.5x Full-Frame Refiner + Quality Master Finisher you toggled ON.
 4. **`4: [External Image]`** — Runs your enabled detailers/upscaler on any external image loaded in Zone 2 `LoadImage`.
+
+> **Zone 4-5 (Optional NSFW Anatomy / Custom Detailer):** Ships bypassed as a clean custom slot so first runs never error. To refine specialized anatomy or custom targets, drop your preferred YOLO bbox model into `models/ultralytics/bbox/`, select it in Zone 4-5's detector node, and toggle `Zone 4-5` ON.
 
 ![Stage 1 Draft vs Stage 3 Polish Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/showcase_1_preview_vs_polish.png)
 
