@@ -1,0 +1,74 @@
+# FLUX Pro Studio — Zero-Error 4-Stage Fast Preview & Polish + Flow-Matching Detail Daemon
+
+> **v1.0.0 Release** — Works on **any FLUX.1-capable GPU** (**12GB+ VRAM recommended**; FP8 / GGUF Q4–Q8 supported on 8GB–12GB+ cards). Includes both **`.safetensors` (`FLUX_Pro_Studio.json`)** and **`GGUF` (`FLUX_Pro_Studio_GGUF.json`)** editions, with all optional detailers and upscalers **bypassed by default** so a first-time run works with zero validation errors.  
+> **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
+
+![FLUX Pro Studio](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/banner_flux_pro_studio.png)
+
+---
+
+## Visual Quick-Start (Zero-Error Setup in 3 Clicks)
+
+Select **any FLUX.1 model** (`.safetensors` or `.gguf`), install the custom node pack from GitHub, load [`FLUX_Pro_Studio.json`](https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/blob/main/workflows/FLUX_Pro_Studio.json) (or [`FLUX_Pro_Studio_GGUF.json`](https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/blob/main/workflows/FLUX_Pro_Studio_GGUF.json)), and click **Queue Prompt**:
+
+![Visual Quick-Start Cheat Sheet](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/showcase_3_visual_quickstart.png)
+
+* **No specific FLUX checkpoint or LoRA promoted or required** — `Power Lora Loader` ships empty (0 missing-LoRA errors).
+* **Zero collision with `ComfyUI-Krea2-Studio-Pack` or `ComfyUI-SDXL-Pro-Studio`** — all 7 custom nodes use independent `FluxStudio*` class IDs.
+* **Built-in VRAM cleanup & SageAttention safe fallback** — no `ComfyUI-Easy-Use` required, and systems without `sageattention` never crash.
+
+---
+
+## Key Features
+
+### 1. 4-Stage Fast Preview & Selective Polish (`FluxStudioPreviewPolishSwitch`)
+1. **`1: [Fast Preview] Draft Roll`** — Runs Stage 1 sampling only (`20 steps`, `CFG 1.0`, `euler / simple`, `FluxGuidance 3.5`, `FLUX Detail Daemon`), caches the draft in RAM, and blocks downstream detailers & disk saving so `output/` stays clean.
+2. **`2: [Instant Save]`** — Skips Stage 1 sampling and detailers in `0.00s` and saves the RAM-cached draft immediately.
+3. **`3: [Polish & Save]`** — `0.00s` skips Stage 1 and runs **only** the `Zone 4-0..4-5` Detailers (SAM / Face / Eyes / Hands / Feet / Optional Custom YOLO) or `Zone 5` 1.5x Full-Frame Refiner + Quality Master Finisher you toggled ON.
+4. **`4: [External Image]`** — Runs your enabled detailers/upscaler on any external image loaded in Zone 2 `LoadImage`.
+
+![Stage 1 Draft vs Stage 3 Polish Proof](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/showcase_1_preview_vs_polish.png)
+
+### 2. Native FLUX.1 Controls & Flow-Matching Detail Daemon
+* **`FluxGuidance` + `FluxStudioDetailDaemonPatcher`**: Shapes mid-step Flow-Matching sigmas (`0..1` space) on Stage 1 only to bring out skin pores, fabric weave, and depth with `0.00s` overhead and `0 MB` extra VRAM — without over-sharpening downstream Zone 4/5 passes.
+* **16-Channel Resolution Presets + T2I / I2I / Inpaint**: 13 aspect ratios + custom dimensions + lazy mode switching.
+
+![FluxGuidance x Detail Daemon Real-Render Comparison](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/showcase_2_guidance_and_daemon.png)
+
+---
+
+## Installation
+
+1. **Install This Custom Node Pack (Required)**:  
+   https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio
+   ```bash
+   cd ComfyUI/custom_nodes
+   git clone https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio.git
+   cd ComfyUI-FLUX-Pro-Studio
+   pip install -r requirements.txt
+   ```
+2. **Community Node Packs (via ComfyUI Manager)**:
+   * **Required**: `rgthree-comfy`
+   * **Optional (only if enabling Zone 4/5 or GGUF)**: `ComfyUI-Impact-Pack` + `ComfyUI-Impact-Subpack` (Zone 4), `ComfyUI_UltimateSDUpscale` (Zone 5), `ComfyUI-KJNodes` (SageAttention, bypassed by default), `ComfyUI-GGUF` (only for `FLUX_Pro_Studio_GGUF.json`)
+
+---
+
+## Shared Encoders & Optional Models (1-Command Downloader)
+
+Run the included helper script to fetch shared FLUX encoders (`clip_l`, `t5xxl_fp8`, `ae.safetensors`) or optional Zone 4 / Zone 5 models:
+
+```bash
+python download_optional_models.py --group encoders
+python download_optional_models.py --group detailers
+python download_optional_models.py --group upscaler
+# Or interactive menu:
+python download_optional_models.py
+```
+
+---
+
+## Credits & Attribution
+Integrated workflow rig and controller nodes built upon open-source work by **Black Forest Labs** (FLUX.1 & VAE), **comfyanonymous** (ComfyUI & text encoders), **city96** (`ComfyUI-GGUF`), **rgthree**, **ltdrdata**, **kijai**, **ssitu**, **xinntao / ai-forever**, **Bingsu**, and **Meta** (SAM).
+
+MIT License — full source, node documentation, and official download table at:  
+https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio
