@@ -108,21 +108,26 @@ python download_optional_models.py --group all
 
 ## 3. User Manual
 
-### A. Basic Generation & 4-Stage Fast Preview / Polish
+### A. Basic Generation & How the Two Switches Work (**WHICH vs. WHEN**)
+> **Pure T2I Without Placeholder Images:** `Zone 2-B` (`LoadImage` + `VAEEncode` + `VAEEncodeForInpaint`) is **bypassed by default**, so pure T2I runs with zero missing-file errors even if `ComfyUI/input/example.png` does not exist. Toggle `Zone 2-B` **ON** in **Step A (Selective Zone Switch)** when using I2I, Inpaint, or Mode 4.
+
+* **Step A (`Selective Zone Switch`) = *WHICH* Tools to Equip** (`Zone 2-B` External Image, `Zone 4` Detailers, `Zone 5` Upscale).
+* **Step B (`4-Stage Preview & Polish Switch`) = *WHEN* to Run Them** (`1: Fast Preview` → `2: Instant Save` → `3: Polish Equipped` → `4: External Image`).
+
 1. **Pick a FLUX.1 Model & Prompt**: Select your FLUX.1 model in **Zone 1**, set your prompt, `FluxGuidance` (`2.0–2.5` soft natural light ↔ `3.5+` crisp contrast), and aspect ratio preset in **Zone 2**.
-2. **Draft Fast (`Mode 1: Fast Preview`)**: Leave the Stage 3 switch on `1: [Fast Preview]` and click **Queue Prompt**. Only Stage 1 runs (`20 steps`, `CFG 1.0`, `euler / simple`); the result stays in RAM and appears in the preview monitor without cluttering `output/`.
-3. **Instant Save (`Mode 2: Instant Save`)**: When a draft looks great as-is, switch to `2: [Instant Save]` and click **Queue Prompt** once. It skips sampling and detailers in `0.00s` and saves directly as `FLUX_Pro_Studio_*.png`.
+2. **Draft Fast (`Mode 1: Fast Preview`)**: Leave the **Step B** switch on `1: [Fast Preview]` and click **Queue Prompt**. Only Stage 1 runs (`20 steps`, `CFG 1.0`, `euler / simple`); the result stays in RAM and appears in the preview monitor without cluttering `output/`.
+3. **Instant Save (`Mode 2: Instant Save`)**: When a draft looks great as-is, switch **Step B** to `2: [Instant Save]` and click **Queue Prompt** once. It skips sampling and detailers in `0.00s` and saves directly as `FLUX_Pro_Studio_*.png`.
 4. **Selective Polish (`Mode 3: Polish & Save`)**: If only the face, eyes, or hands need fixing (or you want a 1.5x upscale):
-   - In **Zone 3 → Selective Zone Switch**, enable only the Zone 4 / Zone 5 groups you want (and **Zone 4-0: SAM Masking** if you have `sam_vit_b_01ec64.pth` for contour masks).
-   - **Zone 4-5 (Optional Custom / NSFW Anatomy Detailer)**: Ships bypassed with a clean default detector (`face_yolov8m.pt`) so first runs never fail. To refine specialized NSFW anatomy or custom targets, drop your preferred YOLO bbox model into `ComfyUI/models/ultralytics/bbox/`, select it in Zone 4-5's detector node, and toggle `Zone 4-5` **ON** in Selective Zone Switch.
-   - Switch the 4-Stage switch to `3: [Polish & Save]` and click **Queue Prompt**.
+   - In **Step A (Selective Zone Switch)**, enable only the Zone 4 / Zone 5 groups you want (and **Zone 4-0: SAM Masking** if you have `sam_vit_b_01ec64.pth` for contour masks).
+   - **Zone 4-5 (Optional Custom / NSFW Anatomy Detailer)**: Ships bypassed with a clean default detector (`face_yolov8m.pt`) so first runs never fail. To refine specialized NSFW anatomy or custom targets, drop your preferred YOLO bbox model into `ComfyUI/models/ultralytics/bbox/`, select it in Zone 4-5's detector node, and toggle `Zone 4-5` **ON** in Step A.
+   - Switch **Step B** to `3: [Polish & Save]` and click **Queue Prompt**.
    - Compare Left (Stage 1 Draft) vs. Right (Polished Output) in **Zone 6 → Live A/B Slider Comparer**.
-5. **External Image Polish (`Mode 4: External Image`)**: Load any existing image in **Zone 2 → Source / External Image**, enable the desired Zone 4 / Zone 5 groups, set the switch to `4: [External Image]`, and queue.
+5. **External Image Polish (`Mode 4: External Image`)**: Enable `Zone 2-B` in **Step A**, load any existing image in `LoadImage`, enable the desired Zone 4 / Zone 5 groups, set **Step B** to `4: [External Image]`, and queue.
 
 ### B. Using Zone 2 Modes (`T2I / I2I / Inpaint`)
-* **`1: [T2I]`**: Generates from an empty 16-channel FLUX latent (`denoise = 1.0`).
-* **`2: [I2I]`**: Remixes the Zone 2 `LoadImage` using `i2i_denoise` (default `0.65`).
-* **`3: [Inpaint]`**: Right-click the Zone 2 `LoadImage` → **Open in MaskEditor**, paint your mask, save, and switch to `3: [Inpaint]`.
+* **`1: [T2I]`**: Generates from an empty 16-channel FLUX latent (`denoise = 1.0`). Keep `Zone 2-B` bypassed.
+* **`2: [I2I]`**: Enable `Zone 2-B` in **Step A**, load an image in `LoadImage`, and remix using `i2i_denoise` (default `0.65`).
+* **`3: [Inpaint]`**: Enable `Zone 2-B` in **Step A**, right-click `LoadImage` → **Open in MaskEditor**, paint your mask, save, and switch to `3: [Inpaint]`.
 
 ### C. Optional 8-Step Speed / Turbo LoRAs
 The default workflow uses **20 steps** (`CFG 1.0`, `euler / simple`) so it works cleanly with any standard FLUX.1 model out of the box. If you want ~2.5x faster draft previews, drop any FLUX 8-step distillation/turbo LoRA into Zone 1 `Power Lora Loader` (follow that LoRA's recommended strength — typically `0.125–0.15` for Hyper-style LoRAs to avoid over-saturation) and lower Zone 3 `KSampler` steps to `8` (and Zone 5 `UltimateSDUpscale` steps to `8`).
