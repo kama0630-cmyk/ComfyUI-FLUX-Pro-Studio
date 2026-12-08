@@ -10,3 +10,5 @@ dist/
 Thumbs.db
 *.bak
 *.part
+.ruff_cache/
+node.zip

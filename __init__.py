@@ -14,6 +14,8 @@ try:
 except Exception:
     pass
 
+WEB_DIRECTORY = "./web"
+
 NODE_CLASS_MAPPINGS = {
     "FluxStudioModeSwitch": FluxStudioModeSwitch,
     "FluxStudioResolutionSelector": FluxStudioResolutionSelector,
@@ -34,4 +36,4 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FluxStudioVRAMCleanup": "FLUX Studio VRAM Cleanup Pass-Through",
 }
 
-__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
+__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

@@ -2,9 +2,10 @@
 """Optional & shared encoder/utility model downloader for ComfyUI-FLUX-Pro-Studio.
 
 Downloads:
-  - encoders : Shared FLUX.1 text encoders (clip_l, t5xxl_fp8) and FLUX VAE (ae.safetensors)
-  - detailers: Optional Zone 4 detailer core models (SAM ViT-B, face_yolov8m, hand_yolov8s)
-  - upscaler : Optional Zone 5 2x base upscaler (RealESRGAN_x2)
+  - encoders  : Shared FLUX.1 text encoders (clip_l, t5xxl_fp8) and FLUX VAE (ae.safetensors)
+  - speed_lora: Optional ByteDance 8-step speed LoRA (Hyper-FLUX.1-dev-8steps-lora)
+  - detailers : Optional Zone 4 detailer core & community models (SAM ViT-B, face, eyes, hands, feet)
+  - upscaler  : Optional Zone 5 2x base upscaler (RealESRGAN_x2)
 
 Zero third-party checkpoints or LoRAs are bundled or promoted. Select any FLUX.1
 diffusion model (.safetensors or .gguf) you prefer in Zone 1.
@@ -51,13 +52,21 @@ MODELS: list[ModelSpec] = [
         url="https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors",
         description="FLUX.1 16-channel AutoEncoder VAE (Zone 1 VAELoader)",
     ),
+    # Group: speed_lora (Optional 8-Step Speed LoRA)
+    ModelSpec(
+        key="hyper_flux_8step",
+        group="speed_lora",
+        rel_path="loras/flux/Hyper-FLUX.1-dev-8steps-lora.safetensors",
+        url="https://huggingface.co/ByteDance/Hyper-SD/resolve/main/Hyper-FLUX.1-dev-8steps-lora.safetensors",
+        description="ByteDance Hyper-FLUX.1-dev 8-step speed LoRA (Zone 1 Power Lora Loader)",
+    ),
     # Group: detailers (Zone 4 Optional Selective Detailers)
     ModelSpec(
         key="sam_vit_b",
         group="detailers",
         rel_path="sams/sam_vit_b_01ec64.pth",
         url="https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
-        description="Meta SAM ViT-B segmenter (seamless contour masking in Zone 4-0)",
+        description="Meta SAM ViT-B segmenter (seamless contour masking in Zone 1)",
     ),
     ModelSpec(
         key="face_yolov8m",
@@ -67,11 +76,25 @@ MODELS: list[ModelSpec] = [
         description="YOLOv8m face detector (Zone 4-1 Face Detailer)",
     ),
     ModelSpec(
+        key="eyeful_v2_paired",
+        group="detailers",
+        rel_path="ultralytics/bbox/Eyeful_v2-Paired.pt",
+        url="https://huggingface.co/ashllay/YOLO_Models/resolve/main/bbox/Eyeful_v2-Paired.pt",
+        description="Eyeful v2 Paired eye/iris detector (Zone 4-2 Eyes Detailer)",
+    ),
+    ModelSpec(
         key="hand_yolov8s",
         group="detailers",
         rel_path="ultralytics/bbox/hand_yolov8s.pt",
         url="https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt",
         description="YOLOv8s hand detector (Zone 4-3 Hands Detailer)",
+    ),
+    ModelSpec(
+        key="foot_yolov8x",
+        group="detailers",
+        rel_path="ultralytics/bbox/foot-yolov8x-v20.pt",
+        url="https://huggingface.co/vladmandic/yolo-detailers/resolve/main/foot-yolov8x-v20.pt",
+        description="YOLOv8x foot detector (Zone 4-4 Feet Detailer)",
     ),
     # Group: upscaler (Zone 5 Optional Refiner)
     ModelSpec(
@@ -84,11 +107,9 @@ MODELS: list[ModelSpec] = [
 ]
 
 SPECIALIZED_DETECTOR_NOTE = (
-    "Note on optional community detectors (Zone 4-2 Eyes / 4-4 Feet / 4-5 Optional NSFW Anatomy & Custom):\n"
-    "  Community detectors such as Eyeful_v2-Paired.pt, foot-yolov8x-v20.pt, or any\n"
-    "  specialized NSFW anatomy / custom YOLO bbox model are optional and not mirrored\n"
-    "  by this script. Install them into models/ultralytics/bbox/, or pick any installed\n"
-    "  detector inside those Zone 4 nodes."
+    "Note on Zone 4-5 (Optional Custom YOLO Detailer):\n"
+    "  Zone 4-5 is an optional custom slot bypassed by default. Drop any preferred\n"
+    "  YOLO bbox detector into models/ultralytics/bbox/ and select it in [4-5a]."
 )
 
 
@@ -177,23 +198,25 @@ def interactive_select(models_dir: pathlib.Path, force: bool) -> int:
     print("=== FLUX Pro Studio — Optional & Shared Model Downloader ===")
     print(f"Models directory: {models_dir}\n")
     print("Choose a group to download:")
-    print("  1. encoders  — Shared FLUX.1 CLIP-L, T5-XXL FP8, and 16-ch VAE (ae.safetensors)")
-    print("  2. detailers — Zone 4 Detailers core (SAM ViT-B, face_yolov8m, hand_yolov8s)")
-    print("  3. upscaler  — Zone 5 Full-Frame Refiner (RealESRGAN_x2)")
-    print("  4. all       — Download all 7 models above")
-    print("  5. list      — Show status & URLs only")
+    print("  1. encoders   — Shared FLUX.1 CLIP-L, T5-XXL FP8, and 16-ch VAE (ae.safetensors)")
+    print("  2. speed_lora — Optional ByteDance 8-step speed LoRA (Hyper-FLUX)")
+    print("  3. detailers  — Zone 4 Detailers (SAM ViT-B, face, eyes, hands, feet)")
+    print("  4. upscaler   — Zone 5 Full-Frame Refiner (RealESRGAN_x2)")
+    print("  5. all        — Download all 10 models above")
+    print("  6. list       — Show status & URLs only")
     print("  0. exit\n")
 
-    choice = input("Enter choice [0-5]: ").strip()
+    choice = input("Enter choice [0-6]: ").strip()
     mapping = {
         "1": "encoders",
-        "2": "detailers",
-        "3": "upscaler",
-        "4": "all",
+        "2": "speed_lora",
+        "3": "detailers",
+        "4": "upscaler",
+        "5": "all",
     }
     if choice == "0" or not choice:
         return 0
-    if choice == "5":
+    if choice == "6":
         print_catalog(models_dir)
         return 0
     if choice not in mapping:
@@ -225,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--group",
-        choices=["encoders", "detailers", "upscaler", "all"],
+        choices=["encoders", "speed_lora", "detailers", "upscaler", "all"],
         default=None,
         help="Download all models in the specified group.",
     )

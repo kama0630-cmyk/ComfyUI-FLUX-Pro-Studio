@@ -1,21 +1,23 @@
 {
   "id": "e31e5b61-8a1b-4f1d-95a7-c313e4b8a063",
   "revision": 0,
-  "last_node_id": 107,
-  "last_link_id": 81,
+  "last_node_id": 206,
+  "last_link_id": 122,
   "nodes": [
     {
       "id": 1,
       "type": "UnetLoaderGGUF",
       "pos": [
-        -20,
-        20
+        25,
+        75
       ],
       "size": [
-        483.5930236816406,
-        90
+        465,
+        150
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 0,
       "mode": 0,
       "inputs": [
@@ -38,29 +40,40 @@
           ]
         }
       ],
-      "title": "FLUX.1 GGUF Model (Select Any FLUX.1 Q4-Q8 GGUF)",
+      "title": "[1-1] FLUX.1 UNET (GGUF)",
       "properties": {
         "cnr_id": "comfyui-gguf",
-        "Node name for S&R": "UnetLoaderGGUF"
+        "Node name for S&R": "UnetLoaderGGUF",
+        "models": [
+          {
+            "name": "flux1-dev-Q5_K_M.gguf",
+            "url": "https://huggingface.co/unsloth/FLUX.1-dev-GGUF/resolve/main/flux1-dev-Q5_K_M.gguf",
+            "directory": "unet"
+          }
+        ]
       },
       "widgets_values": [
         "flux1-dev-Q5_K_M.gguf"
-      ]
+      ],
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 28,
       "type": "PathchSageAttentionKJ",
       "pos": [
-        -18.255059773111377,
-        177.21458158822037
+        25,
+        285
       ],
       "size": [
-        420,
-        90
+        465,
+        150
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 20,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "name": "model",
@@ -95,28 +108,33 @@
           ]
         }
       ],
-      "title": "SageAttention Speed Patch (Optional - Bypassed by Default)",
+      "title": "[1-2] SageAttention Speed Patch",
       "properties": {
         "cnr_id": "comfyui-kjnodes",
+        "ver": "37ca7aff7ed14dde6ba3c0b25713e21c18b28dcb",
         "Node name for S&R": "PathchSageAttentionKJ"
       },
       "widgets_values": [
         "auto",
         false
-      ]
+      ],
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 2,
       "type": "Power Lora Loader (rgthree)",
       "pos": [
-        -26.979760907554493,
-        337.91904363021786
+        25,
+        710
       ],
       "size": [
-        481.0018676757812,
-        210
+        970,
+        280
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 23,
       "mode": 0,
       "inputs": [
@@ -141,12 +159,7 @@
           "slot_index": 0,
           "links": [
             4,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
+            84
           ]
         },
         {
@@ -156,43 +169,57 @@
           "type": "CLIP",
           "links": [
             13,
-            14,
-            15,
-            16,
-            17,
-            18
+            82,
+            85
           ]
         }
       ],
-      "title": "FLUX.1 Power LoRA Stack (Empty by Default - Add Any LoRAs)",
+      "title": "[1-7] Power LoRA Stack (8-Step Speed)",
       "properties": {
         "cnr_id": "rgthree-comfy",
         "ver": "d7297b42f0fa78bec1c0411478f887423c249502",
         "Show Strengths": "Single Strength",
         "Match": "",
-        "Node name for S&R": "Power Lora Loader (rgthree)"
+        "Node name for S&R": "Power Lora Loader (rgthree)",
+        "models": [
+          {
+            "name": "Hyper-FLUX.1-dev-8steps-lora.safetensors",
+            "url": "https://huggingface.co/ByteDance/Hyper-SD/resolve/main/Hyper-FLUX.1-dev-8steps-lora.safetensors",
+            "directory": "loras"
+          }
+        ]
       },
       "widgets_values": [
         {},
         {
           "type": "PowerLoraLoaderHeaderWidget"
         },
+        {
+          "on": true,
+          "lora": "Hyper-FLUX.1-dev-8steps-lora.safetensors",
+          "strength": 0.15,
+          "strengthTwo": null
+        },
         {},
         ""
-      ]
+      ],
+      "color": "#5a3980",
+      "bgcolor": "#261838"
     },
     {
       "id": 29,
       "type": "FluxStudioDetailDaemonPatcher",
       "pos": [
-        -25.23482068066587,
-        637.8178481679902
+        25,
+        495
       ],
       "size": [
-        441.6992248535156,
-        155
+        465,
+        150
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 25,
       "mode": 0,
       "inputs": [
@@ -244,8 +271,10 @@
           ]
         }
       ],
-      "title": "Stage 1 Detail Daemon Patcher (Skin, Fabric & Depth)",
+      "title": "[1-3] Stage 1 Detail Daemon",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioDetailDaemonPatcher"
       },
       "widgets_values": [
@@ -253,20 +282,24 @@
         0.15,
         0.2,
         0.85
-      ]
+      ],
+      "color": "#5a3980",
+      "bgcolor": "#261838"
     },
     {
       "id": 4,
       "type": "DualCLIPLoader",
       "pos": [
-        -28.724701134443116,
-        889.696413613317
+        530,
+        75
       ],
       "size": [
-        422.7197326660156,
-        130
+        465,
+        150
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 1,
       "mode": 0,
       "inputs": [
@@ -314,31 +347,47 @@
           ]
         }
       ],
-      "title": "FLUX Dual Text Encoders (CLIP-L + T5-XXL FP8)",
+      "title": "[1-4] Dual Text Encoders (CLIP-L + T5)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
-        "Node name for S&R": "DualCLIPLoader"
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "clip_l.safetensors",
+            "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors",
+            "directory": "clip"
+          },
+          {
+            "name": "t5xxl_fp8_e4m3fn.safetensors",
+            "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors",
+            "directory": "clip"
+          }
+        ]
       },
       "widgets_values": [
         "clip_l.safetensors",
         "t5xxl_fp8_e4m3fn.safetensors",
         "flux",
         "default"
-      ]
+      ],
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 30,
       "type": "FluxGuidance",
       "pos": [
-        960,
-        285
+        1085,
+        323
       ],
       "size": [
-        477.2118896484375,
-        65
+        560,
+        75
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 28,
       "mode": 0,
       "inputs": [
@@ -363,37 +412,36 @@
           "slot_index": 0,
           "links": [
             20,
-            21,
-            22,
-            23,
-            24,
-            25,
-            26
+            87
           ]
         }
       ],
-      "title": "FLUX Guidance (Default 3.5 | 2.0-2.5 Soft <-> 3.5+ Crisp)",
+      "title": "[2-2] ⚡ FluxGuidance",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "FluxGuidance"
       },
       "widgets_values": [
-        3.5
-      ]
+        2
+      ],
+      "color": "#5a3980",
+      "bgcolor": "#261838"
     },
     {
       "id": 5,
       "type": "VAELoader",
       "pos": [
-        -30.46964136133174,
-        1133.218723823306
+        530,
+        285
       ],
       "size": [
-        420,
-        70
+        465,
+        150
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 2,
       "mode": 0,
       "inputs": [
@@ -415,39 +463,45 @@
             34,
             35,
             36,
-            37,
-            38,
-            39,
-            40,
-            41,
-            42
+            86
           ]
         }
       ],
-      "title": "FLUX.1 16-Channel VAE (ae.safetensors)",
+      "title": "[1-5] FLUX.1 16ch VAE",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
-        "Node name for S&R": "VAELoader"
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "ae.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors",
+            "directory": "vae"
+          }
+        ]
       },
       "widgets_values": [
         "ae.safetensors"
-      ]
+      ],
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 31,
       "type": "SAMLoader",
       "pos": [
-        580,
-        20
+        530,
+        495
       ],
       "size": [
-        300,
-        100
+        465,
+        150
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 3,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "name": "model_name",
@@ -480,29 +534,40 @@
           ]
         }
       ],
-      "title": "[4-0] SAM Segmenter (sam_vit_b_01ec64 - Optional Mask Precision)",
+      "title": "[1-6] SAM Precision Masking (ON)",
       "properties": {
         "cnr_id": "comfyui-impact-pack",
         "ver": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
-        "Node name for S&R": "SAMLoader"
+        "Node name for S&R": "SAMLoader",
+        "models": [
+          {
+            "name": "sam_vit_b_01ec64.pth",
+            "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+            "directory": "sams"
+          }
+        ]
       },
       "widgets_values": [
         "sam_vit_b_01ec64.pth",
         "AUTO"
-      ]
+      ],
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 6,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        2200,
-        40
+        25,
+        2055
       ],
       "size": [
-        500,
+        540,
         80
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 4,
       "mode": 4,
       "inputs": [
@@ -530,28 +595,39 @@
           "links": []
         }
       ],
-      "title": "[4-1] Face Detector (face_yolov8m)",
+      "title": "[4-1a] Face Detector",
       "properties": {
         "cnr_id": "comfyui-impact-subpack",
         "ver": "50c7b71a6a224734cc9b21963c6d1926816a97f1",
-        "Node name for S&R": "UltralyticsDetectorProvider"
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "models": [
+          {
+            "name": "face_yolov8m.pt",
+            "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt",
+            "directory": "ultralytics/bbox"
+          }
+        ]
       },
       "widgets_values": [
         "bbox/face_yolov8m.pt"
-      ]
+      ],
+      "color": "#5c3d2e",
+      "bgcolor": "#291c15"
     },
     {
       "id": 7,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        2790,
-        40
+        659,
+        2055
       ],
       "size": [
-        500,
+        540,
         80
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 5,
       "mode": 4,
       "inputs": [
@@ -579,28 +655,39 @@
           "links": []
         }
       ],
-      "title": "[4-2] Eyes Detector (Eyeful_v2-Paired)",
+      "title": "[4-2a] Eyes Detector",
       "properties": {
         "cnr_id": "comfyui-impact-subpack",
         "ver": "50c7b71a6a224734cc9b21963c6d1926816a97f1",
-        "Node name for S&R": "UltralyticsDetectorProvider"
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "models": [
+          {
+            "name": "Eyeful_v2-Paired.pt",
+            "url": "https://huggingface.co/ashllay/YOLO_Models/resolve/main/bbox/Eyeful_v2-Paired.pt",
+            "directory": "ultralytics/bbox"
+          }
+        ]
       },
       "widgets_values": [
         "bbox/Eyeful_v2-Paired.pt"
-      ]
+      ],
+      "color": "#2f4f8a",
+      "bgcolor": "#172540"
     },
     {
       "id": 8,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        3380,
-        40
+        1293,
+        2055
       ],
       "size": [
-        500,
+        540,
         80
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 6,
       "mode": 4,
       "inputs": [
@@ -628,28 +715,39 @@
           "links": []
         }
       ],
-      "title": "[4-3] Hands Detector (hand_yolov8s)",
+      "title": "[4-3a] Hands Detector",
       "properties": {
         "cnr_id": "comfyui-impact-subpack",
         "ver": "50c7b71a6a224734cc9b21963c6d1926816a97f1",
-        "Node name for S&R": "UltralyticsDetectorProvider"
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "models": [
+          {
+            "name": "hand_yolov8s.pt",
+            "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt",
+            "directory": "ultralytics/bbox"
+          }
+        ]
       },
       "widgets_values": [
         "bbox/hand_yolov8s.pt"
-      ]
+      ],
+      "color": "#2d6647",
+      "bgcolor": "#143021"
     },
     {
       "id": 32,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        3970,
-        40
+        1927,
+        2055
       ],
       "size": [
-        500,
+        540,
         80
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 7,
       "mode": 4,
       "inputs": [
@@ -677,28 +775,39 @@
           "links": []
         }
       ],
-      "title": "[4-4] Feet & Lower Body Detector (foot-yolov8x-v20)",
+      "title": "[4-4a] Feet Detector",
       "properties": {
         "cnr_id": "comfyui-impact-subpack",
         "ver": "50c7b71a6a224734cc9b21963c6d1926816a97f1",
-        "Node name for S&R": "UltralyticsDetectorProvider"
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "models": [
+          {
+            "name": "foot-yolov8x-v20.pt",
+            "url": "https://huggingface.co/vladmandic/yolo-detailers/resolve/main/foot-yolov8x-v20.pt",
+            "directory": "ultralytics/bbox"
+          }
+        ]
       },
       "widgets_values": [
         "bbox/foot-yolov8x-v20.pt"
-      ]
+      ],
+      "color": "#665529",
+      "bgcolor": "#2e2612"
     },
     {
       "id": 33,
       "type": "UltralyticsDetectorProvider",
       "pos": [
-        4560,
-        40
+        2561,
+        2055
       ],
       "size": [
-        500,
+        540,
         80
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 8,
       "mode": 4,
       "inputs": [
@@ -726,28 +835,39 @@
           "links": []
         }
       ],
-      "title": "[4-5] Optional Custom Detector (Pick Any YOLO BBox Model)",
+      "title": "[4-5a] 🔞 Intimate / Body Detector (Optional NSFW)",
       "properties": {
         "cnr_id": "comfyui-impact-subpack",
         "ver": "50c7b71a6a224734cc9b21963c6d1926816a97f1",
-        "Node name for S&R": "UltralyticsDetectorProvider"
+        "Node name for S&R": "UltralyticsDetectorProvider",
+        "models": [
+          {
+            "name": "vagina-v4.2.pt",
+            "url": "https://huggingface.co/kuuroo/U_ltralytics/resolve/main/bbox/vagina-v4.2.pt",
+            "directory": "ultralytics/bbox"
+          }
+        ]
       },
       "widgets_values": [
-        "bbox/face_yolov8m.pt"
-      ]
+        "bbox/vagina-v4.2.pt"
+      ],
+      "color": "#78295c",
+      "bgcolor": "#361229"
     },
     {
       "id": 9,
       "type": "CLIPTextEncode",
       "pos": [
-        960,
-        20
+        1085,
+        75
       ],
       "size": [
-        460,
-        210
+        560,
+        190
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 26,
       "mode": 0,
       "inputs": [
@@ -771,40 +891,51 @@
           "type": "CONDITIONING",
           "slot_index": 0,
           "links": [
-            19,
             81
           ]
         }
       ],
-      "title": "Positive Prompt",
+      "title": "[2-1] ✨ Positive Prompt",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "editorial medium portrait of a solo young woman wearing a textured charcoal wool blazer over a crisp cream cotton shirt, standing near a sunlit studio window, natural skin texture, fine hair strands, relaxed hands resting on a wooden chair back, soft directional daylight, shallow depth of field, 85mm lens photography"
-      ]
+        "editorial full-body portrait of a solo young woman wearing a textured charcoal wool blazer over a crisp cream cotton shirt and pleated skirt, standing near a sunlit studio window, natural skin texture, fine hair strands, relaxed hands resting on a wooden chair back, soft directional daylight, shallow depth of field, 85mm lens photography"
+      ],
+      "color": "#1c7c4d",
+      "bgcolor": "#0f3b25"
     },
     {
       "id": 10,
-      "type": "ConditioningZeroOut",
+      "type": "CLIPTextEncode",
       "pos": [
-        960,
-        405
+        1085,
+        456
       ],
       "size": [
-        460,
-        55
+        560,
+        105
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 27,
       "mode": 0,
       "inputs": [
         {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "link": 19
+          "name": "clip",
+          "type": "CLIP",
+          "link": 82
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
         }
       ],
       "outputs": [
@@ -813,35 +944,37 @@
           "type": "CONDITIONING",
           "slot_index": 0,
           "links": [
-            27,
-            28,
-            29,
-            30,
-            31,
-            32,
-            33
+            83,
+            88
           ]
         }
       ],
-      "title": "FLUX Zero-Out Conditioning (CFG 1.0)",
+      "title": "[2-3] 🚫 Negative Prompt (Unused at CFG 1)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
-        "Node name for S&R": "ConditioningZeroOut"
-      }
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#8b2635",
+      "bgcolor": "#3d141b"
     },
     {
       "id": 11,
       "type": "FluxStudioResolutionSelector",
       "pos": [
-        960,
-        515
+        1085,
+        619
       ],
       "size": [
-        460,
-        175
+        560,
+        355
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 9,
       "mode": 0,
       "inputs": [
@@ -900,31 +1033,37 @@
           "links": []
         }
       ],
-      "title": "Resolution Preset Selector (16-Channel FLUX Latent)",
+      "title": "[2-4] 📐 Aspect Ratio Preset",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioResolutionSelector"
       },
       "widgets_values": [
-        "Portrait 3:4 (896 x 1152)",
+        "Tall Vertical 9:16 (768 x 1344)",
         896,
         1152,
         1
-      ]
+      ],
+      "color": "#225588",
+      "bgcolor": "#132a42"
     },
     {
       "id": 12,
       "type": "LoadImage",
       "pos": [
-        960,
-        745
+        1085,
+        1295
       ],
       "size": [
-        460,
-        340
+        560,
+        300
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 10,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "name": "image",
@@ -963,7 +1102,7 @@
           ]
         }
       ],
-      "title": "Source / External Image (I2I / Inpaint / Mode 4 Polish)",
+      "title": "[2-6] 🖼️ External Image (I2I·Inpaint·Mode 4)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
@@ -972,22 +1111,26 @@
       "widgets_values": [
         "example.png",
         "image"
-      ]
+      ],
+      "color": "#225588",
+      "bgcolor": "#132a42"
     },
     {
       "id": 13,
       "type": "VAEEncode",
       "pos": [
-        960,
-        1140
+        318,
+        1765
       ],
       "size": [
-        220,
-        60
+        320,
+        115
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 21,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "name": "pixels",
@@ -1010,27 +1153,31 @@
           ]
         }
       ],
-      "title": "I2I VAE Encode",
+      "title": "[B-1] I2I Encoder",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "VAEEncode"
-      }
+      },
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 14,
       "type": "VAEEncodeForInpaint",
       "pos": [
-        1200,
-        1140
+        1019,
+        1765
       ],
       "size": [
-        220,
-        98
+        320,
+        115
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 22,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "name": "pixels",
@@ -1066,7 +1213,7 @@
           ]
         }
       ],
-      "title": "Inpaint Mask VAE Encode",
+      "title": "[B-2] Inpaint Encoder",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
@@ -1074,20 +1221,24 @@
       },
       "widgets_values": [
         6
-      ]
+      ],
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 15,
       "type": "FluxStudioModeSwitch",
       "pos": [
-        960,
-        1295
+        1085,
+        1032
       ],
       "size": [
-        460,
-        140
+        560,
+        205
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 24,
       "mode": 0,
       "inputs": [
@@ -1144,27 +1295,33 @@
           ]
         }
       ],
-      "title": "Generation Mode (1: T2I / 2: I2I / 3: Inpaint)",
+      "title": "[2-5] 🔀 Stage 1 Mode",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioModeSwitch"
       },
       "widgets_values": [
         "1: [T2I] New Generation (Empty Canvas)",
         0.65
-      ]
+      ],
+      "color": "#225588",
+      "bgcolor": "#132a42"
     },
     {
       "id": 34,
       "type": "FluxStudioPreviewPolishSwitch",
       "pos": [
-        1560,
-        20
+        1675,
+        75
       ],
       "size": [
-        530.6164306640625,
-        130
+        560,
+        230
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 31,
       "mode": 0,
       "inputs": [
@@ -1216,26 +1373,32 @@
           ]
         }
       ],
-      "title": "Step B — WHEN to Run (1:Preview / 2:Save As-Is / 3:Polish Equipped / 4:External)",
+      "title": "[2-7] 👑 4-Stage Master Switch",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioPreviewPolishSwitch"
       },
       "widgets_values": [
         "1: [Fast Preview] Draft Roll (Skip Detailers & Save)"
-      ]
+      ],
+      "color": "#1a5fb4",
+      "bgcolor": "#102845"
     },
     {
       "id": 27,
       "type": "Fast Groups Bypasser (rgthree)",
       "pos": [
-        1560,
-        205
+        1675,
+        363
       ],
       "size": [
-        523.5390991210937,
-        305
+        560,
+        285
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 11,
       "mode": 0,
       "inputs": [],
@@ -1246,30 +1409,35 @@
           "links": []
         }
       ],
-      "title": "Step A — WHICH Tools to Equip (Toggle Zone 2-B I2I / Zone 4 / Zone 5)",
+      "title": "[2-8] 🎚️ Selective Zone ON/OFF",
       "properties": {
         "matchColors": "",
-        "matchTitle": "Zone 2-B|Zone 4-|Zone 5",
+        "matchTitle": "\\[4-|\\[Zone 5\\]",
         "showNav": true,
         "showAllGraphs": true,
         "sort": "position",
         "customSortAlphabet": "",
         "toggleRestriction": "default",
-        "Node name for S&R": "Fast Groups Bypasser (rgthree)"
-      }
+        "Node name for S&R": "Fast Groups Bypasser (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#a85a14",
+      "bgcolor": "#3b2109"
     },
     {
       "id": 16,
       "type": "KSampler",
       "pos": [
-        1544.2404277187086,
-        535
+        1675,
+        706
       ],
       "size": [
-        535.0842346191406,
-        474
+        560,
+        886
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 29,
       "mode": 0,
       "inputs": [
@@ -1286,7 +1454,7 @@
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 27
+          "link": 83
         },
         {
           "name": "latent_image",
@@ -1352,34 +1520,38 @@
           ]
         }
       ],
-      "title": "Stage 1 Base KSampler (20 Steps Standard / 8 Steps with Turbo LoRA)",
+      "title": "[2-9] ⚡ KSampler",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "KSampler"
       },
       "widgets_values": [
-        978894732367060,
+        63024996180296,
         "randomize",
-        20,
+        10,
         1,
         "euler",
         "simple",
         1
-      ]
+      ],
+      "color": "#225588",
+      "bgcolor": "#132a42"
     },
     {
       "id": 17,
       "type": "VAEDecode",
       "pos": [
-        1560,
-        1065
+        1720,
+        1765
       ],
       "size": [
-        500,
-        55
+        320,
+        115
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 30,
       "mode": 0,
       "inputs": [
@@ -1404,25 +1576,29 @@
           ]
         }
       ],
-      "title": "Stage 1 FLUX VAE Decode",
+      "title": "[B-3] VAE Decoder",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "VAEDecode"
-      }
+      },
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 18,
       "type": "PreviewImage",
       "pos": [
-        1547.7681819103177,
-        1178.3359503880952
+        2325,
+        75
       ],
       "size": [
-        528.7944702148437,
-        460
+        540,
+        729
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 33,
       "mode": 0,
       "inputs": [
@@ -1439,25 +1615,29 @@
           "links": []
         }
       ],
-      "title": "Stage 1 Fast Preview Monitor",
+      "title": "[3-1] 📺 Fast Preview",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "PreviewImage"
-      }
+      },
+      "color": "#1a6b7c",
+      "bgcolor": "#0e323b"
     },
     {
       "id": 35,
       "type": "FluxStudioVRAMCleanup",
       "pos": [
-        1560,
-        1690
+        2421,
+        1765
       ],
       "size": [
-        500,
-        55
+        320,
+        115
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 32,
       "mode": 0,
       "inputs": [
@@ -1471,29 +1651,34 @@
         {
           "name": "image",
           "type": "IMAGE",
-          "slot_index": 0,
           "links": [
             58
           ]
         }
       ],
-      "title": "Built-in VRAM Cleanup (Stage 1 -> Detailers)",
+      "title": "[B-4] VRAM Cleanup",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioVRAMCleanup"
-      }
+      },
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 19,
       "type": "FaceDetailer",
       "pos": [
-        2200,
-        155
+        25,
+        2195
       ],
       "size": [
-        500,
-        1168
+        540,
+        1145
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 34,
       "mode": 4,
       "inputs": [
@@ -1505,27 +1690,27 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 6
+          "link": 94
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 14
+          "link": 95
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 37
+          "link": 96
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 21
+          "link": 97
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 28
+          "link": 98
         },
         {
           "name": "bbox_detector",
@@ -1827,7 +2012,7 @@
           "links": []
         }
       ],
-      "title": "[4-1] Face Contour & Skin Detailer (denoise 0.20)",
+      "title": "[4-1b] 👤 Face Detailer",
       "properties": {
         "cnr_id": "comfyui-impact-pack",
         "ver": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
@@ -1863,20 +2048,24 @@
         20,
         false,
         false
-      ]
+      ],
+      "color": "#5c3d2e",
+      "bgcolor": "#291c15"
     },
     {
       "id": 20,
       "type": "FaceDetailer",
       "pos": [
-        2790,
-        155
+        659,
+        2195
       ],
       "size": [
-        500,
-        1168
+        540,
+        1145
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 35,
       "mode": 4,
       "inputs": [
@@ -1888,27 +2077,27 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 7
+          "link": 99
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 15
+          "link": 100
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 38
+          "link": 101
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 22
+          "link": 102
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 29
+          "link": 103
         },
         {
           "name": "bbox_detector",
@@ -2210,7 +2399,7 @@
           "links": []
         }
       ],
-      "title": "[4-2] Eyes & Eyelashes Detailer (denoise 0.20)",
+      "title": "[4-2b] 👁️ Eyes Detailer",
       "properties": {
         "cnr_id": "comfyui-impact-pack",
         "ver": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
@@ -2246,20 +2435,24 @@
         20,
         false,
         false
-      ]
+      ],
+      "color": "#2f4f8a",
+      "bgcolor": "#172540"
     },
     {
       "id": 21,
       "type": "FaceDetailer",
       "pos": [
-        3380,
-        155
+        1293,
+        2195
       ],
       "size": [
-        500,
-        1168
+        540,
+        1145
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 36,
       "mode": 4,
       "inputs": [
@@ -2271,27 +2464,27 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 8
+          "link": 104
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 16
+          "link": 105
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 39
+          "link": 106
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 23
+          "link": 107
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 30
+          "link": 108
         },
         {
           "name": "bbox_detector",
@@ -2593,7 +2786,7 @@
           "links": []
         }
       ],
-      "title": "[4-3] Hands & Fingers Detailer (denoise 0.26)",
+      "title": "[4-3b] 🖐️ Hands Detailer",
       "properties": {
         "cnr_id": "comfyui-impact-pack",
         "ver": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
@@ -2629,20 +2822,24 @@
         20,
         false,
         false
-      ]
+      ],
+      "color": "#2d6647",
+      "bgcolor": "#143021"
     },
     {
       "id": 36,
       "type": "FaceDetailer",
       "pos": [
-        3970,
-        155
+        1927,
+        2195
       ],
       "size": [
-        500,
-        1168
+        540,
+        1145
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 37,
       "mode": 4,
       "inputs": [
@@ -2654,27 +2851,27 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 9
+          "link": 109
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 17
+          "link": 110
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 40
+          "link": 111
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 24
+          "link": 112
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 31
+          "link": 113
         },
         {
           "name": "bbox_detector",
@@ -2976,7 +3173,7 @@
           "links": []
         }
       ],
-      "title": "[4-4] Feet & Lower Body Detailer (denoise 0.26)",
+      "title": "[4-4b] 🦶 Feet Detailer",
       "properties": {
         "cnr_id": "comfyui-impact-pack",
         "ver": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
@@ -3012,20 +3209,24 @@
         20,
         false,
         false
-      ]
+      ],
+      "color": "#665529",
+      "bgcolor": "#2e2612"
     },
     {
       "id": 37,
       "type": "FaceDetailer",
       "pos": [
-        4560,
-        155
+        2561,
+        2195
       ],
       "size": [
-        500,
-        1168
+        540,
+        1145
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 38,
       "mode": 4,
       "inputs": [
@@ -3037,27 +3238,27 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 10
+          "link": 114
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 18
+          "link": 115
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 41
+          "link": 116
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 25
+          "link": 117
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 32
+          "link": 118
         },
         {
           "name": "bbox_detector",
@@ -3360,7 +3561,7 @@
           "links": []
         }
       ],
-      "title": "[4-5] Optional Custom Detailer (denoise 0.24)",
+      "title": "[4-5b] 🔞 Intimate & Body Detailer (NSFW)",
       "properties": {
         "cnr_id": "comfyui-impact-pack",
         "ver": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
@@ -3396,20 +3597,24 @@
         20,
         false,
         false
-      ]
+      ],
+      "color": "#78295c",
+      "bgcolor": "#361229"
     },
     {
       "id": 38,
       "type": "FluxStudioVRAMCleanup",
       "pos": [
-        5180,
-        20
+        3195,
+        2055
       ],
       "size": [
-        480,
-        55
+        540,
+        56
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 39,
       "mode": 4,
       "inputs": [
@@ -3423,29 +3628,34 @@
         {
           "name": "image",
           "type": "IMAGE",
-          "slot_index": 0,
           "links": [
             74
           ]
         }
       ],
-      "title": "Built-in VRAM Cleanup (Detailers -> Refiner)",
+      "title": "[5-1] VRAM Cleanup",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioVRAMCleanup"
-      }
+      },
+      "color": "#5e477a",
+      "bgcolor": "#281e36"
     },
     {
       "id": 22,
       "type": "UpscaleModelLoader",
       "pos": [
-        5180,
-        130
+        3195,
+        2168
       ],
       "size": [
-        480,
-        70
+        540,
+        72
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 12,
       "mode": 4,
       "inputs": [
@@ -3468,28 +3678,39 @@
           ]
         }
       ],
-      "title": "Upscale Model Loader (RealESRGAN_x2)",
+      "title": "[5-2] Upscale Model",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
-        "Node name for S&R": "UpscaleModelLoader"
+        "Node name for S&R": "UpscaleModelLoader",
+        "models": [
+          {
+            "name": "RealESRGAN_x2.pth",
+            "url": "https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth",
+            "directory": "upscale_models"
+          }
+        ]
       },
       "widgets_values": [
         "RealESRGAN_x2.pth"
-      ]
+      ],
+      "color": "#5e477a",
+      "bgcolor": "#281e36"
     },
     {
       "id": 23,
       "type": "UltimateSDUpscale",
       "pos": [
-        5180,
-        255
+        3195,
+        2298
       ],
       "size": [
-        480,
-        640
+        540,
+        680
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 40,
       "mode": 4,
       "inputs": [
@@ -3501,22 +3722,22 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 11
+          "link": 119
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 26
+          "link": 120
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 33
+          "link": 121
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 42
+          "link": 122
         },
         {
           "name": "upscale_model",
@@ -3694,7 +3915,7 @@
           ]
         }
       ],
-      "title": "1.5x Full-Frame Diffusion Refiner (UltimateSDUpscale)",
+      "title": "[5-3] 🌟 1.5x Full-Frame Refiner",
       "properties": {
         "cnr_id": "comfyui_ultimatesdupscale",
         "ver": "a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df",
@@ -3704,7 +3925,7 @@
         1.5,
         304310675802576,
         "randomize",
-        12,
+        8,
         1,
         "euler",
         "simple",
@@ -3722,20 +3943,24 @@
         true,
         false,
         1
-      ]
+      ],
+      "color": "#5e477a",
+      "bgcolor": "#281e36"
     },
     {
       "id": 39,
       "type": "FluxStudioQualityMaster",
       "pos": [
-        5180,
-        950
+        3195,
+        3036
       ],
       "size": [
-        480,
-        215
+        540,
+        220
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 41,
       "mode": 4,
       "inputs": [
@@ -3813,30 +4038,36 @@
           "links": []
         }
       ],
-      "title": "Quality Master Finisher (Soft Blend & Sensor Grain)",
+      "title": "[5-4] ✨ Quality Finisher",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioQualityMaster"
       },
       "widgets_values": [
         "1.0x (Keep Current Resolution - Recommended)",
-        1.0,
+        1,
         0.25,
-        0.0,
+        0,
         0.012
-      ]
+      ],
+      "color": "#5e477a",
+      "bgcolor": "#281e36"
     },
     {
       "id": 40,
       "type": "FluxStudioFinalSaveGate",
       "pos": [
-        5800,
-        20
+        3122,
+        1765
       ],
       "size": [
-        480,
-        80
+        320,
+        115
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 42,
       "mode": 0,
       "inputs": [
@@ -3863,23 +4094,29 @@
           ]
         }
       ],
-      "title": "Smart Final Save Gate",
+      "title": "[B-5] Final Save Gate",
       "properties": {
+        "cnr_id": "flux-pro-studio",
+        "ver": "2.0.0",
         "Node name for S&R": "FluxStudioFinalSaveGate"
-      }
+      },
+      "color": "#2a323c",
+      "bgcolor": "#181d23"
     },
     {
       "id": 24,
       "type": "SaveImage",
       "pos": [
-        5800,
-        155
+        2325,
+        862
       ],
       "size": [
-        480,
-        420
+        540,
+        730
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 43,
       "mode": 0,
       "inputs": [
@@ -3904,28 +4141,32 @@
           "links": []
         }
       ],
-      "title": "Save Final Output",
+      "title": "[3-2] 💾 Final Save",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.40.0",
         "Node name for S&R": "SaveImage"
       },
       "widgets_values": [
-        "FLUX_Pro_Studio_"
-      ]
+        "FLUX_Pro_Studio"
+      ],
+      "color": "#1a6b7c",
+      "bgcolor": "#0e323b"
     },
     {
       "id": 25,
       "type": "Image Comparer (rgthree)",
       "pos": [
-        6320,
-        20
+        2895,
+        75
       ],
       "size": [
-        1050,
-        1320
+        840,
+        1517
       ],
-      "flags": {},
+      "flags": {
+        "pinned": true
+      },
       "order": 44,
       "mode": 0,
       "inputs": [
@@ -3951,182 +4192,906 @@
           "links": []
         }
       ],
-      "title": "Live A/B Slider Comparer (Left: Stage 1 Draft | Right: Polished)",
+      "title": "[3-3] ⚖️ Live A/B Comparer",
       "properties": {
         "cnr_id": "rgthree-comfy",
         "ver": "d7297b42f0fa78bec1c0411478f887423c249502",
         "comparer_mode": "Slide",
         "Node name for S&R": "Image Comparer (rgthree)"
       },
-      "widgets_values": []
+      "widgets_values": [
+        []
+      ],
+      "color": "#1a6b7c",
+      "bgcolor": "#0e323b"
+    },
+    {
+      "id": 201,
+      "type": "Context (rgthree)",
+      "pos": [
+        25,
+        1725
+      ],
+      "size": [
+        205,
+        195
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 100,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": null
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 84
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 85
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 86
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 87
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 88
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            89
+          ]
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            94
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            95
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            96
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": [
+            97
+          ]
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": [
+            98
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "🚌 [Bus -> 4-1]",
+      "properties": {
+        "Node name for S&R": "Context (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#1f4954",
+      "bgcolor": "#11262c"
+    },
+    {
+      "id": 202,
+      "type": "Context (rgthree)",
+      "pos": [
+        726,
+        1725
+      ],
+      "size": [
+        205,
+        195
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 101,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 89
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            90
+          ]
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            99
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            100
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            101
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": [
+            102
+          ]
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": [
+            103
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "🚌 [Bus -> 4-2]",
+      "properties": {
+        "Node name for S&R": "Context (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#1f4954",
+      "bgcolor": "#11262c"
+    },
+    {
+      "id": 203,
+      "type": "Context (rgthree)",
+      "pos": [
+        1427,
+        1725
+      ],
+      "size": [
+        205,
+        195
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 102,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 90
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            91
+          ]
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            104
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            105
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            106
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": [
+            107
+          ]
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": [
+            108
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "🚌 [Bus -> 4-3]",
+      "properties": {
+        "Node name for S&R": "Context (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#1f4954",
+      "bgcolor": "#11262c"
+    },
+    {
+      "id": 204,
+      "type": "Context (rgthree)",
+      "pos": [
+        2128,
+        1725
+      ],
+      "size": [
+        205,
+        195
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 103,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 91
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            92
+          ]
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            109
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            110
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            111
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": [
+            112
+          ]
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": [
+            113
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "🚌 [Bus -> 4-4]",
+      "properties": {
+        "Node name for S&R": "Context (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#1f4954",
+      "bgcolor": "#11262c"
+    },
+    {
+      "id": 205,
+      "type": "Context (rgthree)",
+      "pos": [
+        2829,
+        1725
+      ],
+      "size": [
+        205,
+        195
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 104,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 92
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": [
+            93
+          ]
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            114
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            115
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            116
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": [
+            117
+          ]
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": [
+            118
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "🚌 [Bus -> 4-5]",
+      "properties": {
+        "Node name for S&R": "Context (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#1f4954",
+      "bgcolor": "#11262c"
+    },
+    {
+      "id": 206,
+      "type": "Context (rgthree)",
+      "pos": [
+        3530,
+        1725
+      ],
+      "size": [
+        205,
+        195
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 105,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_ctx",
+          "type": "RGTHREE_CONTEXT",
+          "link": 93
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTEXT",
+          "type": "RGTHREE_CONTEXT",
+          "links": []
+        },
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            119
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": []
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            122
+          ]
+        },
+        {
+          "name": "POSITIVE",
+          "type": "CONDITIONING",
+          "links": [
+            120
+          ]
+        },
+        {
+          "name": "NEGATIVE",
+          "type": "CONDITIONING",
+          "links": [
+            121
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "🚌 [Bus -> 5]",
+      "properties": {
+        "Node name for S&R": "Context (rgthree)",
+        "cnr_id": "rgthree-comfy"
+      },
+      "color": "#1f4954",
+      "bgcolor": "#11262c"
     },
     {
       "id": 101,
-      "type": "Note",
+      "type": "MarkdownNote",
       "pos": [
-        -40,
-        -340
+        0,
+        -245
       ],
       "size": [
         880,
-        220
+        215
       ],
-      "flags": {},
-      "order": 13,
+      "flags": {
+        "pinned": true
+      },
+      "order": 110,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Zone 1 — FLUX.1 Engine, Guidance & Detail Daemon",
-      "properties": {},
+      "title": "📖 [Zone 1 Guide] Engine Room · 8-Step LoRA (Scroll Wheel)",
+      "properties": {
+        "text": ""
+      },
       "widgets_values": [
-        "1) Diffusion Model: Pick any FLUX.1 .safetensors model in UNETLoader (or .gguf in the GGUF edition).\n2) Power Lora Loader: Ships 100% empty. Add your own FLUX LoRAs anytime (for 8-step Turbo LoRAs, lower Zone 3 KSampler steps to 8).\n3) FluxGuidance (Zone 2, default 3.5): Lower to 2.0-2.5 for softer natural lighting, or raise to 3.5-4.0 for crisper studio contrast.\n4) Detail Daemon (default 0.15): Shapes mid-step Flow-Matching sigmas on Stage 1 only to boost skin pores, fabric weave, and depth at 0s cost."
+        "## 👑 Zone 1: FLUX.1 Engine Room & 1-Click Model Guide [1-1 ~ 1-7]\n\n- **Shared Architecture (1-Click Missing Models or Direct Links)**:\n  - `[1-4]` Dual CLIP: [clip_l.safetensors](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors) + [t5xxl_fp8_e4m3fn.safetensors](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors) → `models/clip/`\n  - `[1-5]` 16ch VAE: [ae.safetensors](https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors) → `models/vae/`\n- **Using Your Own FLUX.1 Model or LoRAs?**: The Missing Models popup is completely optional — close (`×`) and pick any FLUX.1 `.safetensors` / `.gguf` in `[1-1]` and add or toggle LoRAs in `[1-7]`.\n- **8-Step Speed Preset vs. Standard 20-Step Base**: Ships tuned with `Hyper-FLUX.1-dev-8steps-lora` (`0.15`) for fast `10 steps · FluxGuidance 2.0`. To run standard Base FLUX.1 without a speed LoRA, toggle Hyper-FLUX OFF in `[1-7]`, set `[2-9]` to `20 steps`, and raise `[2-2] FluxGuidance` to `3.0–3.5`.\n- **`[1-2]` SageAttention (`auto`) & `[1-3]` Detail Daemon (`0.15` ON)**: Boosts skin pores and fabric texture in Stage 1 only with zero extra VRAM."
       ],
-      "color": "#432",
-      "bgcolor": "#653"
+      "color": "#a88200",
+      "bgcolor": "#382c00"
     },
     {
       "id": 102,
-      "type": "Note",
+      "type": "MarkdownNote",
       "pos": [
-        940,
-        -340
+        920,
+        -245
       ],
       "size": [
-        500,
-        220
+        880,
+        215
       ],
-      "flags": {},
-      "order": 14,
+      "flags": {
+        "pinned": true
+      },
+      "order": 111,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Zone 2 — Resolution Presets & T2I / I2I / Inpaint Modes",
-      "properties": {},
+      "title": "📖 [Zone 2 Guide] Control Cockpit · FluxGuidance (Scroll Wheel)",
+      "properties": {
+        "text": ""
+      },
       "widgets_values": [
-        "1) Resolution Selector: 13 FLUX-native 16-channel presets + Custom width/height override.\n2) Mode Switch:\n   - 1: [T2I] New Generation from empty 16-channel latent (denoise 1.0).\n   - 2: [I2I] Remix LoadImage using i2i_denoise (default 0.65).\n   - 3: [Inpaint] Right-click LoadImage -> Open in MaskEditor, paint mask, and switch to Mode 3."
+        "## 🎛️ Zone 2: Central Control Cockpit — Beginner Step-by-Step\n\n- **Golden 2-Switch Rule**: **`[2-8]` = WHICH zones to equip**, **`[2-7]` = WHEN to run them**!\n1. **1. Fast Preview *(Default Draft Roll)***: Leave `[4-1..4-5]` and `[Zone 5]` OFF to roll rapid Stage 1 drafts in RAM without cluttering `output/`.\n2. **2. Instant Save (`0.00s`)**: Happy with the draft? Switch `[2-7]` to Mode 2 and Queue once to save immediately.\n3. **3. Polish & Save (`0.00s` Stage 1 Skip)**: Love a draft and want razor-sharp details? Toggle **`[4-1..4-5]` or `[Zone 5]` 1.5x Refiner ON** in `[2-8]`, switch `[2-7]` to Mode 3, and Queue!\n4. **4. External Image**: Load any photo in `[2-6]`, toggle desired `[4-x]`/`[Zone 5]` zones ON in `[2-8]`, and run Mode 4.\n- **`[2-2]` FluxGuidance**: `2.0` for soft natural light ↔ `3.0–3.5` for crisp editorial contrast.\n- **`[2-5]` Stage 1 Mode**: `T2I` (new) / `I2I` (remix `[2-6]`) / `Inpaint` (right-click `[2-6]` → MaskEditor)."
       ],
-      "color": "#432",
-      "bgcolor": "#653"
+      "color": "#a88200",
+      "bgcolor": "#382c00"
     },
     {
       "id": 103,
-      "type": "Note",
+      "type": "MarkdownNote",
       "pos": [
-        1540,
-        -390
+        1840,
+        -245
       ],
       "size": [
-        540,
-        270
+        920,
+        215
       ],
-      "flags": {},
-      "order": 15,
+      "flags": {
+        "pinned": true
+      },
+      "order": 112,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Zone 3 Guide — Step A (WHICH) vs. Step B (WHEN)",
-      "properties": {},
+      "title": "📖 [Zone 3 · Bus Guide] Monitors & Routing (Scroll Wheel)",
+      "properties": {
+        "text": ""
+      },
       "widgets_values": [
-        "HOW THE TWO SWITCHES WORK TOGETHER (WHICH vs. WHEN):\n• Step A [Tool Switches] = WHICH tools to equip (Zone 2-B External Image, Zone 4 Detailers, Zone 5 Upscale).\n• Step B [4-Stage Switch] = WHEN to run them (roll fast drafts first, then save or polish only winners).\n\n1: [Fast Preview] Draft Roll -> Runs Stage 1 only, caches draft in RAM, skips detailers & disk save.\n2: [Instant Save] -> 0.00s skips sampling & detailers; saves the RAM-cached draft directly.\n3: [Polish & Save] -> Equip desired Zone 4 / Zone 5 tools in Step A, then Queue (0.00s skips Stage 1).\n4: [External Image] -> Enable Zone 2-B in Step A, load an image, equip Zone 4 / Zone 5 tools, then Queue."
+        "## 📺 Zone 3: Monitors · Output Paths · Preview Rescue Tip\n\n- **`[3-1]` Fast Preview (`ComfyUI/temp/`)**: `Mode 1` keeps `ComfyUI/output/` spotless by caching previews in RAM and writing temporary PNGs only to **`ComfyUI/temp/`**.\n- **💡 Forgot to Save Before Rolling the Next Seed?**: **Do NOT restart ComfyUI yet!** Your previous `Mode 1` draft previews stay safely inside **`ComfyUI/temp/`** until ComfyUI restarts (auto-cleaned on restart) — copy/rescue them right away.\n- **`[3-2]` Final Save (`ComfyUI/output/`)**: Mode 2/3/4 final images save cleanly as `FLUX_Pro_Studio_*.png`.\n- **`[3-3]` Live A/B Comparer & Shared Context Bus**: Drag slider to compare Stage 1 (Left) vs. Polished Output (Right). The Shared Context Bus (`201..206`) keeps every Zone 4/5 node cleanly wired."
       ],
-      "color": "#432",
-      "bgcolor": "#653"
+      "color": "#a88200",
+      "bgcolor": "#382c00"
     },
     {
       "id": 104,
-      "type": "Note",
+      "type": "MarkdownNote",
       "pos": [
-        2180,
-        -340
+        2800,
+        -245
       ],
       "size": [
-        2880,
-        220
+        960,
+        215
       ],
-      "flags": {},
-      "order": 16,
+      "flags": {
+        "pinned": true
+      },
+      "order": 113,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Zone 4 — Optional Selective Detailers (Bypassed by Default)",
-      "properties": {},
+      "title": "📖 [Zone 4–5 Guide] Selective Detailers · 1.5x Refiner (Scroll Wheel)",
+      "properties": {
+        "text": ""
+      },
       "widgets_values": [
-        "All Zone 4 detailers & Zone 4-0 SAM Masking start Bypassed (mode 4) for zero-error first runs.\n- Download SAM ViT-B, face_yolov8m, and hand_yolov8s with: python download_optional_models.py --group detailers\n- Denoise tuning: 0.15-0.20 (subtle texture polish), 0.22-0.28 (shape/hand fix). Zone 4-5 accepts any custom YOLO bbox detector."
+        "## ✨ Zone 4–5 Field Guide (`[2-8]` 6 Central Switches)\n\n- **`👤👁️🖐️🦶🔞 [4-1 ~ 4-5]` Selective SAM Detailers (`OFF` by default)**: Enable only the regions needing refinement (`[1-6] SAM` auto-masks contours).\n  - **`🔞 [4-5]`**: Dedicated optional adult anatomy / custom YOLO slot pre-wired with `vagina-v4.2.pt` (1-click downloadable via Missing Models, bypassed by default so SFW runs never error) — swap freely in `[4-5a]` with any custom `.pt` detector.\n- **`🌟 [Zone 5]` 1.5x Full-Frame Refiner & Quality Finisher (`OFF` by default)**: Upscales `1.5x` via `RealESRGAN_x2` + `UltimateSDUpscale`, then `[5-4]` applies `soft_blend (0.25)` + optical `sensor_grain (0.012)` to prevent over-sharpening."
       ],
-      "color": "#432",
-      "bgcolor": "#653"
-    },
-    {
-      "id": 105,
-      "type": "Note",
-      "pos": [
-        5160,
-        -340
-      ],
-      "size": [
-        520,
-        220
-      ],
-      "flags": {},
-      "order": 17,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Zone 5 — Optional 1.5x Full-Frame Refiner & Quality Finisher",
-      "properties": {},
-      "widgets_values": [
-        "Bypassed by default. Enable Zone 5 in Selective Zone Switch when you want a 1.5x diffusion upscale.\n- Quality Master soft_blend (default 0.25): blends pre-refiner base back in to keep skin & lines natural.\n- fabric_detail (0.00): subtle micro-sharpening. sensor_grain (0.012): natural optical sensor texture."
-      ],
-      "color": "#432",
-      "bgcolor": "#653"
-    },
-    {
-      "id": 106,
-      "type": "Note",
-      "pos": [
-        5780,
-        -340
-      ],
-      "size": [
-        1050,
-        220
-      ],
-      "flags": {},
-      "order": 18,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Zone 6 — Independent Auto-Save & Live A/B Comparer",
-      "properties": {},
-      "widgets_values": [
-        "Zone 6 runs independently of Zone 5 so Mode 2 (Instant Save) and Mode 3/4 (Selective Polish) always save cleanly.\n- SaveImage prefix: FLUX_Pro_Studio_\n- Live A/B Comparer: Drag slider to compare Stage 1 Draft (Left) vs. Final Polished Output (Right)."
-      ],
-      "color": "#432",
-      "bgcolor": "#653"
-    },
-    {
-      "id": 107,
-      "type": "Note",
-      "pos": [
-        -40,
-        1300
-      ],
-      "size": [
-        560,
-        170
-      ],
-      "flags": {},
-      "order": 19,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "title": "Tip — Standard 20 Steps vs. Optional 8-Step Speed LoRAs",
-      "properties": {},
-      "widgets_values": [
-        "Default KSampler is tuned for standard FLUX.1 Dev (20 steps, CFG 1.0, euler / simple).\n- If you drop an 8-step speed/turbo LoRA into Zone 1 Power Lora Loader, set Zone 3 KSampler steps to 8 (and Zone 5 tile steps to 8).\n- For GGUF quantized models (Q4-Q8), use workflows/FLUX_Pro_Studio_GGUF.json with ComfyUI-GGUF."
-      ],
-      "color": "#234",
-      "bgcolor": "#345"
+      "color": "#a88200",
+      "bgcolor": "#382c00"
     }
   ],
   "links": [
@@ -4163,54 +5128,6 @@
       "MODEL"
     ],
     [
-      6,
-      2,
-      0,
-      19,
-      1,
-      "MODEL"
-    ],
-    [
-      7,
-      2,
-      0,
-      20,
-      1,
-      "MODEL"
-    ],
-    [
-      8,
-      2,
-      0,
-      21,
-      1,
-      "MODEL"
-    ],
-    [
-      9,
-      2,
-      0,
-      36,
-      1,
-      "MODEL"
-    ],
-    [
-      10,
-      2,
-      0,
-      37,
-      1,
-      "MODEL"
-    ],
-    [
-      11,
-      2,
-      0,
-      23,
-      1,
-      "MODEL"
-    ],
-    [
       12,
       4,
       0,
@@ -4227,163 +5144,11 @@
       "CLIP"
     ],
     [
-      14,
-      2,
-      1,
-      19,
-      2,
-      "CLIP"
-    ],
-    [
-      15,
-      2,
-      1,
-      20,
-      2,
-      "CLIP"
-    ],
-    [
-      16,
-      2,
-      1,
-      21,
-      2,
-      "CLIP"
-    ],
-    [
-      17,
-      2,
-      1,
-      36,
-      2,
-      "CLIP"
-    ],
-    [
-      18,
-      2,
-      1,
-      37,
-      2,
-      "CLIP"
-    ],
-    [
-      19,
-      9,
-      0,
-      10,
-      0,
-      "CONDITIONING"
-    ],
-    [
       20,
       30,
       0,
       16,
       1,
-      "CONDITIONING"
-    ],
-    [
-      21,
-      30,
-      0,
-      19,
-      4,
-      "CONDITIONING"
-    ],
-    [
-      22,
-      30,
-      0,
-      20,
-      4,
-      "CONDITIONING"
-    ],
-    [
-      23,
-      30,
-      0,
-      21,
-      4,
-      "CONDITIONING"
-    ],
-    [
-      24,
-      30,
-      0,
-      36,
-      4,
-      "CONDITIONING"
-    ],
-    [
-      25,
-      30,
-      0,
-      37,
-      4,
-      "CONDITIONING"
-    ],
-    [
-      26,
-      30,
-      0,
-      23,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      27,
-      10,
-      0,
-      16,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      28,
-      10,
-      0,
-      19,
-      5,
-      "CONDITIONING"
-    ],
-    [
-      29,
-      10,
-      0,
-      20,
-      5,
-      "CONDITIONING"
-    ],
-    [
-      30,
-      10,
-      0,
-      21,
-      5,
-      "CONDITIONING"
-    ],
-    [
-      31,
-      10,
-      0,
-      36,
-      5,
-      "CONDITIONING"
-    ],
-    [
-      32,
-      10,
-      0,
-      37,
-      5,
-      "CONDITIONING"
-    ],
-    [
-      33,
-      10,
-      0,
-      23,
-      3,
       "CONDITIONING"
     ],
     [
@@ -4408,54 +5173,6 @@
       0,
       17,
       1,
-      "VAE"
-    ],
-    [
-      37,
-      5,
-      0,
-      19,
-      3,
-      "VAE"
-    ],
-    [
-      38,
-      5,
-      0,
-      20,
-      3,
-      "VAE"
-    ],
-    [
-      39,
-      5,
-      0,
-      21,
-      3,
-      "VAE"
-    ],
-    [
-      40,
-      5,
-      0,
-      36,
-      3,
-      "VAE"
-    ],
-    [
-      41,
-      5,
-      0,
-      37,
-      3,
-      "VAE"
-    ],
-    [
-      42,
-      5,
-      0,
-      23,
-      4,
       "VAE"
     ],
     [
@@ -4769,163 +5486,455 @@
       30,
       0,
       "CONDITIONING"
+    ],
+    [
+      82,
+      2,
+      1,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      83,
+      10,
+      0,
+      16,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      84,
+      2,
+      0,
+      201,
+      1,
+      "MODEL"
+    ],
+    [
+      85,
+      2,
+      1,
+      201,
+      2,
+      "CLIP"
+    ],
+    [
+      86,
+      5,
+      0,
+      201,
+      3,
+      "VAE"
+    ],
+    [
+      87,
+      30,
+      0,
+      201,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      88,
+      10,
+      0,
+      201,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      89,
+      201,
+      0,
+      202,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      90,
+      202,
+      0,
+      203,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      91,
+      203,
+      0,
+      204,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      92,
+      204,
+      0,
+      205,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      93,
+      205,
+      0,
+      206,
+      0,
+      "RGTHREE_CONTEXT"
+    ],
+    [
+      94,
+      201,
+      1,
+      19,
+      1,
+      "MODEL"
+    ],
+    [
+      95,
+      201,
+      2,
+      19,
+      2,
+      "CLIP"
+    ],
+    [
+      96,
+      201,
+      3,
+      19,
+      3,
+      "VAE"
+    ],
+    [
+      97,
+      201,
+      4,
+      19,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      98,
+      201,
+      5,
+      19,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      99,
+      202,
+      1,
+      20,
+      1,
+      "MODEL"
+    ],
+    [
+      100,
+      202,
+      2,
+      20,
+      2,
+      "CLIP"
+    ],
+    [
+      101,
+      202,
+      3,
+      20,
+      3,
+      "VAE"
+    ],
+    [
+      102,
+      202,
+      4,
+      20,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      103,
+      202,
+      5,
+      20,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      104,
+      203,
+      1,
+      21,
+      1,
+      "MODEL"
+    ],
+    [
+      105,
+      203,
+      2,
+      21,
+      2,
+      "CLIP"
+    ],
+    [
+      106,
+      203,
+      3,
+      21,
+      3,
+      "VAE"
+    ],
+    [
+      107,
+      203,
+      4,
+      21,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      108,
+      203,
+      5,
+      21,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      109,
+      204,
+      1,
+      36,
+      1,
+      "MODEL"
+    ],
+    [
+      110,
+      204,
+      2,
+      36,
+      2,
+      "CLIP"
+    ],
+    [
+      111,
+      204,
+      3,
+      36,
+      3,
+      "VAE"
+    ],
+    [
+      112,
+      204,
+      4,
+      36,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      113,
+      204,
+      5,
+      36,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      114,
+      205,
+      1,
+      37,
+      1,
+      "MODEL"
+    ],
+    [
+      115,
+      205,
+      2,
+      37,
+      2,
+      "CLIP"
+    ],
+    [
+      116,
+      205,
+      3,
+      37,
+      3,
+      "VAE"
+    ],
+    [
+      117,
+      205,
+      4,
+      37,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      118,
+      205,
+      5,
+      37,
+      5,
+      "CONDITIONING"
+    ],
+    [
+      119,
+      206,
+      1,
+      23,
+      1,
+      "MODEL"
+    ],
+    [
+      120,
+      206,
+      4,
+      23,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      121,
+      206,
+      5,
+      23,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      122,
+      206,
+      3,
+      23,
+      4,
+      "VAE"
     ]
   ],
   "groups": [
     {
-      "id": 1,
-      "title": "Zone 1: FLUX.1 Engine, LoRA Stack & Detail Daemon",
+      "title": "👑 [Zone 1] FLUX.1 Engine Room & LoRA Stack",
       "bounding": [
-        -50,
-        -70,
-        580,
-        1340
+        0,
+        0,
+        1020,
+        1620
       ],
-      "color": "#2a363b",
+      "color": "#202830",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 2,
-      "title": "Zone 4-0: SAM Masking (Optional - Enable for Detailer Precision)",
+      "title": "🎛️ [Zone 2] ★ CENTRAL CONTROL COCKPIT ★",
       "bounding": [
-        560,
-        -70,
-        340,
-        220
+        1060,
+        0,
+        1200,
+        1620
       ],
-      "color": "#4b3832",
+      "color": "#2b5278",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "Zone 2: Prompt, Resolution Presets & T2I/I2I/Inpaint Mode",
+      "title": "📺 [Zone 3] Monitor Wall (Preview · Save · Live A/B)",
       "bounding": [
-        930,
-        -70,
-        520,
-        1540
+        2300,
+        0,
+        1460,
+        1620
       ],
-      "color": "#355c7d",
+      "color": "#164252",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "Zone 3: Base Sampler & 4-Stage Fast Preview/Polish Switch",
+      "title": "⚙️ [Auto Plumbing & Shared Context Bus]",
       "bounding": [
-        1530,
-        -70,
-        560,
-        1850
+        0,
+        1660,
+        3760,
+        285
       ],
-      "color": "#2a4d69",
+      "color": "#16262e",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 5,
-      "title": "Zone 4-1: Face Detailer (Optional)",
+      "title": "👤 [4-1] Face Detailer (Skin & Contour)",
       "bounding": [
-        2170,
-        -70,
-        560,
-        1435
+        0,
+        1985,
+        590,
+        1380
       ],
       "color": "#4b3832",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 6,
-      "title": "Zone 4-2: Eyes Detailer (Optional)",
+      "title": "👁️ [4-2] Eyes Detailer (Iris & Lashes)",
       "bounding": [
-        2760,
-        -70,
-        560,
-        1435
+        634,
+        1985,
+        590,
+        1380
       ],
       "color": "#3b5998",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 7,
-      "title": "Zone 4-3: Hands Detailer (Optional)",
+      "title": "🖐️ [4-3] Hands Detailer (Finger Correction)",
       "bounding": [
-        3350,
-        -70,
-        560,
-        1435
+        1268,
+        1985,
+        590,
+        1380
       ],
       "color": "#3d5a45",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 8,
-      "title": "Zone 4-4: Feet Detailer (Optional)",
+      "title": "🦶 [4-4] Feet Detailer (Toe & Lower-Body Fix)",
       "bounding": [
-        3940,
-        -70,
-        560,
-        1435
+        1902,
+        1985,
+        590,
+        1380
       ],
       "color": "#5c4a38",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 9,
-      "title": "Zone 4-5: Optional Custom Detailer",
+      "title": "🔞 [4-5] Intimate & Body Detailer (Optional NSFW)",
       "bounding": [
-        4530,
-        -70,
-        560,
-        1435
+        2536,
+        1985,
+        590,
+        1380
       ],
       "color": "#6b2d5c",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 10,
-      "title": "Zone 5: Full-Frame Refiner & 1.5x Upscale (Optional)",
+      "title": "🌟 [Zone 5] Full-Frame 1.5x Refiner & Finisher (Optional)",
       "bounding": [
-        5150,
-        -70,
-        540,
-        1320
+        3170,
+        1985,
+        590,
+        1380
       ],
       "color": "#6c5b7b",
       "font_size": 24,
-      "flags": {}
-    },
-    {
-      "id": 11,
-      "title": "Zone 6: Final Output Save & Live A/B Comparer",
-      "bounding": [
-        5770,
-        -70,
-        1640,
-        1450
-      ],
-      "color": "#1e3d59",
-      "font_size": 24,
-      "flags": {}
-    },
-    {
-      "id": 12,
-      "title": "Zone 2-B: External Image (I2I / Inpaint / Mode 4)",
-      "bounding": [
-        946,
-        709,
-        488,
-        547
-      ],
-      "color": "#3f586b",
-      "font_size": 20,
       "flags": {}
     }
   ],

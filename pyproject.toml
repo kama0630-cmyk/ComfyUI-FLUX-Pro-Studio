@@ -1,7 +1,7 @@
 [project]
 name = "flux-pro-studio"
-description = "All-in-one ComfyUI custom nodes and workflows for FLUX.1: 4-Stage Fast Preview & Polish Switch, 16-channel resolution presets, Flow-Matching Detail Daemon, 5-part selective SAM detailers, 1.5x refiner & quality finisher, and built-in VRAM cleanup."
-version = "1.0.1"
+description = "All-in-one ComfyUI custom nodes and workflows for FLUX.1 (Final Edition): 1-Click LED Cockpit UI, 10-Group Context Bus, 4-Stage Fast Preview & Polish Switch, 13-preset 16-channel resolution selector, Flow-Matching Detail Daemon, 5-part selective SAM detailers, 1.5x refiner & quality finisher, and built-in VRAM cleanup."
+version = "2.0.0"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []
@@ -14,5 +14,5 @@ Issues = "https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/issues"
 
 [tool.comfy]
 PublisherId = "kama0630"
-DisplayName = "FLUX Pro Studio (Fast Preview, Polish & Detail Daemon)"
+DisplayName = "FLUX Pro Studio (1-Click LED Cockpit, Fast Preview & Detail Daemon)"
 Icon = ""

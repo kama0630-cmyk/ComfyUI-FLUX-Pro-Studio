@@ -1,12 +1,12 @@
 # ComfyUI-FLUX-Pro-Studio
 
-![FLUX Pro Studio](assets/banner_flux_pro_studio.png)
+![FLUX Pro Studio V2.0](assets/banner_flux_pro_studio.png)
 
-An integrated, model-agnostic ComfyUI studio rig and custom node pack for **FLUX.1** (supporting both standard `.safetensors` FP8/BF16 models via [`workflows/FLUX_Pro_Studio.json`](workflows/FLUX_Pro_Studio.json) and quantized `.gguf` Q4–Q8 models via [`workflows/FLUX_Pro_Studio_GGUF.json`](workflows/FLUX_Pro_Studio_GGUF.json)).
+An integrated, model-agnostic ComfyUI studio rig, **1-Click LED Cockpit UI**, and native node pack for **FLUX.1** (**Final Edition `v2.0.0`**) — supporting both `.safetensors` FP8/BF16 models via [`workflows/FLUX_Pro_Studio_v2.0.json`](workflows/FLUX_Pro_Studio_v2.0.json) and quantized `.gguf` Q4–Q8 models via [`workflows/FLUX_Pro_Studio_GGUF_v2.0.json`](workflows/FLUX_Pro_Studio_GGUF_v2.0.json).
 
-It combines community-standard ComfyUI nodes and native Flow-Matching studio controllers into one streamlined 6-Zone pipeline featuring **4-Stage Fast Preview & Selective Polish**, **5-part selective `FaceDetailer` refinement**, a **1.5x full-frame diffusion refiner + quality finisher**, and **built-in VRAM cleanup** — all structured so a **first-time run works with zero missing-file validation errors**.
+Built on a symmetrical **48-Node, 10-Group** studio layout with a **Shared Context Bus (`201..206`)**, **4 In-Canvas Markdown Scrollbooks**, **1-Click LED Cockpit UI (`web/flux_studio_cockpit.js`)**, **4-Stage Fast Preview & Selective Polish**, **Flow-Matching Detail Daemon**, **5-part selective `FaceDetailer` refinement**, and a **1.5x full-frame refiner + quality finisher** — with embedded **`properties.models` 1-click auto-download links** on all 11 loaders so both beginners and power users with custom checkpoints/LoRAs can run with zero errors.
 
-> **Hardware Compatibility:** Runs on **any FLUX.1-capable GPU** (**12GB+ VRAM recommended**; FP8 / GGUF Q4–Q8 supported on 8GB–12GB+ cards). All optional detailers, upscalers, and SageAttention patching are **bypassed by default** so base generation stays fast and lightweight on any card.  
+> **Hardware Compatibility:** Runs on **any FLUX.1-capable GPU** (**8GB–12GB+ VRAM**; FP8 / BF16 / GGUF Q4–Q8 supported). All optional Zone 4 detailers (`[4-1..4-5]`) and Zone 5 (`1.5x Refiner`) start **bypassed by default** so Stage 1 stays fast and error-free on any card.  
 > **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
 
 ## Visual Quick-Start (Zero-Error Setup in 3 Clicks)
@@ -15,41 +15,34 @@ It combines community-standard ComfyUI nodes and native Flow-Matching studio con
 
 ---
 
-## Key Features
+## 1. What's New in V2.0 (Final FLUX.1 Edition)
 
-1. **Zero-Error First Run (Model- & LoRA-Agnostic)**
-   - Ships with **no bundled or promoted diffusion models or LoRAs** — select any FLUX.1 `.safetensors` model in `FLUX_Pro_Studio.json` (or any `.gguf` Q4–Q8 model in `FLUX_Pro_Studio_GGUF.json`), and drop your own LoRAs into the empty `Power Lora Loader`.
-   - Every optional loader (`SAMLoader`, 5 YOLO detectors, `RealESRGAN_x2`, `PathchSageAttentionKJ`) and all Zone 4 / Zone 5 groups ship **bypassed by default**, preventing missing-file validation errors before you download optional extras.
-
-2. **4-Stage Fast Preview & Selective Polish (`FluxStudioPreviewPolishSwitch`)**
-   - **Mode 1 (`Fast Preview`)**: Runs Stage 1 sampling only, caches the preview in RAM, and blocks downstream detailers and disk saves so you can iterate drafts cleanly.
-   - **Mode 2 (`Instant Save`)**: Skips Stage 1 sampling and all detailers in `0.00s` and saves the RAM-cached preview immediately.
-   - **Mode 3 (`Polish & Save`)**: Skips Stage 1 sampling in `0.00s` and routes the cached preview only through the Zone 4 detailers and/or Zone 5 upscaler you enabled.
-   - **Mode 4 (`External Image`)**: Skips Stage 1 sampling and polishes any external image loaded in Zone 2 `LoadImage`.
+1. **1-Click LED Cockpit UI (`web/flux_studio_cockpit.js`) & 4 In-Canvas Scrollbooks**
+   - Interactive LED mode buttons (`1. Fast Preview`, `2. Instant Save`, `3. Polish & Save`, `4. External Image`), clickable aspect-ratio cards + `Swap W <-> H`, `T2I / I2I / Inpaint` switch, and 4 scroll-guarded in-canvas Markdown guides.
+2. **10-Group Shared Context Bus (`48 Nodes · 90 Links`)**
+   - Clean 6-node `Context (rgthree)` bus routes `MODEL`, `CLIP`, `VAE`, `POSITIVE`, and `NEGATIVE` across Zones `4-1..4-5` and `Zone 5` without tangled wires.
+3. **11-Loader 1-Click Auto-Download (`properties.models`) + Speed LoRA Ready**
+   - Ships pre-configured with optional `Hyper-FLUX.1-dev-8steps-lora.safetensors` (`0.15`) for crisp **10-step (`FluxGuidance 2.0`)** fast drafts — or toggle it OFF in `[1-7]` for standard **20-step (`FluxGuidance 3.0–3.5`)** Base FLUX.1 generation.
+4. **4-Stage Fast Preview & Selective Polish + Flow-Matching Detail Daemon**
+   - **Mode 1 (`Fast Preview`)**: Drafts Stage 1 in RAM and `ComfyUI/temp/` while blocking Zone 4/5 and `output/` clutter.
+   - **Mode 2 (`Instant Save`)**: Skips Stage 1 and detailers in `0.00s` to save immediately (`FLUX_Pro_Studio_*.png`).
+   - **Mode 3 (`Polish & Save`)**: Skips Stage 1 in `0.00s` and runs only the Zone 4/5 switches toggled ON in `[2-8]`.
+   - **Mode 4 (`External Image`)**: Polishes any external image loaded in `[2-6]`.
+   - `FluxStudioDetailDaemonPatcher` (`0.15`, ON by default) shapes mid-step Flow-Matching sigmas (`0..1` space) on Stage 1 only with `0.00s` overhead.
 
 ![Stage 1 Draft vs Stage 3 Polish Proof](assets/showcase_1_preview_vs_polish.png)
-
-3. **FLUX.1 Native Detail & Quality Pipeline**
-   - `FluxGuidance` (default `3.5`) + `FluxStudioDetailDaemonPatcher` (native Flow-Matching `0..1` sigma bell curve applied to Stage 1 only, avoiding over-sharpening in downstream detailers).
-   - `FluxStudioResolutionSelector`: 13 golden-ratio presets + custom dimensions emitting native **16-channel FLUX latents**.
-   - `FluxStudioQualityMaster`: post-refiner `soft_blend` (re-blends pre-refiner base to keep skin & lines natural), subtle `fabric_detail`, and `sensor_grain`.
-   - `FluxStudioVRAMCleanup`: lightweight built-in pass-through VRAM cleaner between passes (no `ComfyUI-Easy-Use` required).
-   - Built-in automatic **SageAttention safe fallback** (`sage_fallback.py`) so systems without `sageattention` never crash if the node is enabled.
 
 ![FluxGuidance x Detail Daemon Real-Render Comparison](assets/showcase_2_guidance_and_daemon.png)
 
 ---
 
-## 1. Installation
+## 2. Installation (1-Click Missing Nodes & Missing Models)
 
 ### Option 1 — ComfyUI-Manager / Comfy Registry (1-Click, Recommended)
-* **ComfyUI-Manager**: Search for **`FLUX Pro Studio`** (or click **`Install Missing Custom Nodes`** after dropping either workflow JSON onto ComfyUI).
-* **Comfy CLI**:
-  ```bash
-  comfy node install flux-pro-studio
-  ```
+1. **Nodes (1-Click)**: Search for **`FLUX Pro Studio`** in ComfyUI-Manager, or drop [`workflows/FLUX_Pro_Studio_v2.0.json`](workflows/FLUX_Pro_Studio_v2.0.json) (or [`workflows/FLUX_Pro_Studio_GGUF_v2.0.json`](workflows/FLUX_Pro_Studio_GGUF_v2.0.json)) onto ComfyUI and click **`Install Missing Custom Nodes`**.
+2. **Or via Comfy CLI**: `comfy node install flux-pro-studio`
 
-### Option 2 — Manual `git clone` (Step 1)
+### Option 2 — Manual `git clone`
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio.git
@@ -57,112 +50,76 @@ cd ComfyUI-FLUX-Pro-Studio
 pip install -r requirements.txt
 ```
 
-### Step 2 — Install Required & Optional Community Node Packs
-Install via **ComfyUI Manager** or `git clone` inside `ComfyUI/custom_nodes/`:
-
+### Required & Optional Community Node Packs
 | Custom Node Pack | Repository | Required? | Purpose in Workflow |
 | :--- | :--- | :---: | :--- |
-| **rgthree-comfy** | https://github.com/rgthree/rgthree-comfy | **Yes** | `Power Lora Loader`, `Fast Groups Bypasser`, `Image Comparer` |
+| **rgthree-comfy** | https://github.com/rgthree/rgthree-comfy | **Yes** | `Power Lora Loader`, `Fast Groups Bypasser`, `Context`, `Image Comparer` |
 | **ComfyUI-Impact-Pack** + **Impact-Subpack** | https://github.com/ltdrdata/ComfyUI-Impact-Pack & https://github.com/ltdrdata/ComfyUI-Impact-Subpack | Optional *(Zone 4)* | `FaceDetailer`, `SAMLoader`, `UltralyticsDetectorProvider` |
 | **ComfyUI_UltimateSDUpscale** | https://github.com/ssitu/ComfyUI_UltimateSDUpscale | Optional *(Zone 5)* | `UltimateSDUpscale` 1.5x full-frame refiner |
-| **ComfyUI-KJNodes** | https://github.com/kijai/ComfyUI-KJNodes | Optional | `PathchSageAttentionKJ` (bypassed by default) |
-| **ComfyUI-GGUF** | https://github.com/city96/ComfyUI-GGUF | Optional *(GGUF edition only)* | `UnetLoaderGGUF` for `FLUX_Pro_Studio_GGUF.json` |
-
-Restart ComfyUI completely after installing custom nodes, then drag and drop [`workflows/FLUX_Pro_Studio.json`](workflows/FLUX_Pro_Studio.json) (or [`workflows/FLUX_Pro_Studio_GGUF.json`](workflows/FLUX_Pro_Studio_GGUF.json) for GGUF models) onto the ComfyUI canvas.
+| **ComfyUI-KJNodes** | https://github.com/kijai/ComfyUI-KJNodes | Optional | `PathchSageAttentionKJ` (`auto` safe fallback built in) |
+| **ComfyUI-GGUF** | https://github.com/city96/ComfyUI-GGUF | Optional *(GGUF edition)* | `UnetLoaderGGUF` for `FLUX_Pro_Studio_GGUF_v2.0.json` |
 
 ---
 
-## 2. Models & 1-Command Downloader
+## 3. Models, 1-Click Auto-Download & Using Your Own Models / LoRAs
 
-### Required Base Models
-1. **Any FLUX.1 diffusion model** (`.safetensors` in `ComfyUI/models/unet/` or `diffusion_models/` for `FLUX_Pro_Studio.json`, or `.gguf` in `ComfyUI/models/unet/` for `FLUX_Pro_Studio_GGUF.json`) selected in **Zone 1**.
-2. **FLUX.1 Shared Text Encoders & 16-Channel VAE** (`clip_l.safetensors`, `t5xxl_fp8_e4m3fn.safetensors`, and `ae.safetensors`) — can be downloaded in one command using `--group encoders` below.
-3. `Power Lora Loader` ships **100% empty** — add your own FLUX LoRAs if desired.
+**1-Click Auto-Download + In-Canvas Links:** Both workflow JSONs embed verified `properties.models` metadata across **11 loaders** so dropping the JSON onto ComfyUI triggers the built-in **Missing Models** 1-click downloader automatically, and the **Zone 1 Scrollbook** provides direct clickable links.
 
-### 1-Command Helper Script (Shared Encoders + Optional Detailers & Upscaler)
-```bash
-# Interactive menu
-python download_optional_models.py
+> **Already Using Your Own FLUX.1 Checkpoint, GGUF, or LoRAs?**  
+> Reference defaults (`flux1-dev-fp8.safetensors`, `flux1-dev-Q5_K_M.gguf`, `Hyper-FLUX.1-dev-8steps-lora.safetensors`) and optional extras are **NOT mandatory**. Simply close (`×`) the Missing Models popup and swap freely:
+> * **Custom `.safetensors` / `.gguf`:** Pick any installed FLUX.1 model in **`[1-1]`**.
+> * **Custom LoRAs or Standard 20-Step Base:** Add/toggle LoRAs in **`[1-7]` Power Lora Loader** (toggle Hyper-FLUX OFF and set `[2-9]` to `20 steps` + `[2-2] FluxGuidance` to `3.0–3.5` for pure Base models).
+> * **Bypassed Modules Stay Error-Free:** Zones `[4-1..4-5]` and `[Zone 5]` ship bypassed so missing optional detectors/upscalers never block generation.
 
-# Or download by group
-python download_optional_models.py --list
-python download_optional_models.py --group encoders
-python download_optional_models.py --group detailers
-python download_optional_models.py --group upscaler
-python download_optional_models.py --group all
-```
-*(Pass `--models-dir /path/to/ComfyUI/models` if your `models` folder is in a non-standard location.)*  
-*(Note: If installed via Comfy Registry, download `download_optional_models.py` directly from this GitHub repository — excluded from the Registry archive for strict offline security compliance.)*
-
-| Group / Zone | Model | Target Folder (`ComfyUI/models/...`) | Official Source |
+### Direct Download Table & 1-Command Script
+| Group / Zone | Model File | Target Folder (`ComfyUI/models/...`) | Official Source |
 | :---: | :--- | :--- | :--- |
-| **encoders (Zone 1)** | `clip_l.safetensors` | `clip/` | [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors) |
-| **encoders (Zone 1)** | `t5xxl_fp8_e4m3fn.safetensors` | `clip/` | [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors) |
-| **encoders (Zone 1)** | `ae.safetensors` | `vae/` | [Comfy-Org / Black Forest Labs VAE](https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors) |
-| **detailers (Zone 4-0)** | `sam_vit_b_01ec64.pth` | `sams/` | [Meta Segment Anything](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth) |
-| **detailers (Zone 4-1)** | `face_yolov8m.pt` | `ultralytics/bbox/` | [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt) |
-| **detailers (Zone 4-3)** | `hand_yolov8s.pt` | `ultralytics/bbox/` | [Bingsu/adetailer](https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt) |
-| **Zone 4-2 / 4-4 / 4-5** | `Eyeful_v2-Paired.pt`, `foot-yolov8x-v20.pt`, or specialized NSFW anatomy / custom YOLO bbox | `ultralytics/bbox/` | Optional community detectors (Impact Pack / Civitai) |
-| **upscaler (Zone 5)** | `RealESRGAN_x2.pth` | `upscale_models/` | [ai-forever/Real-ESRGAN](https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth) |
+| **encoders (`[1-4]`)** | `clip_l.safetensors` | `clip/` | [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors) |
+| **encoders (`[1-4]`)** | `t5xxl_fp8_e4m3fn.safetensors` | `clip/` | [comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors) |
+| **encoders (`[1-5]`)** | `ae.safetensors` | `vae/` | [Comfy-Org / Black Forest Labs VAE](https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors) |
+| **Default `.safetensors`** | `flux1-dev-fp8.safetensors` *(or any FLUX.1)* | `diffusion_models/` | [Kijai/flux-fp8](https://huggingface.co/Kijai/flux-fp8/resolve/main/flux1-dev-fp8.safetensors) |
+| **Default `GGUF`** | `flux1-dev-Q5_K_M.gguf` *(GGUF edition)* | `unet/` | [unsloth/FLUX.1-dev-GGUF](https://huggingface.co/unsloth/FLUX.1-dev-GGUF/resolve/main/flux1-dev-Q5_K_M.gguf) |
+| **speed_lora (`[1-7]`)** | `Hyper-FLUX.1-dev-8steps-lora.safetensors` | `loras/flux/` | [ByteDance/Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD/resolve/main/Hyper-FLUX.1-dev-8steps-lora.safetensors) |
+| **detailers (`[1-6]`, `4-1..4-4`)** | `sam_vit_b_01ec64.pth`, `face_yolov8m.pt`, `Eyeful_v2-Paired.pt`, `hand_yolov8s.pt`, `foot-yolov8x-v20.pt` | `sams/`, `ultralytics/bbox/` | [SAM ViT-B](https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth) · [Face](https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt) · [Eyes](https://huggingface.co/ashllay/YOLO_Models/resolve/main/bbox/Eyeful_v2-Paired.pt) · [Hands](https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt) · [Feet](https://huggingface.co/vladmandic/yolo-detailers/resolve/main/foot-yolov8x-v20.pt) |
+| **Optional `4-5`** | Custom YOLO detector slot *(bypassed by default)* | `ultralytics/bbox/` | Swap freely in `[4-5a]` |
+| **upscaler (`Zone 5`)** | `RealESRGAN_x2.pth` | `upscale_models/` | [ai-forever/Real-ESRGAN](https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth) |
+
+```bash
+# Optional 1-command CLI downloader (excluded from Registry ZIP via .comfyignore)
+python download_optional_models.py --list
+python download_optional_models.py --group encoders    # clip_l + t5xxl_fp8 + ae.safetensors
+python download_optional_models.py --group speed_lora  # ByteDance Hyper-FLUX 8-step speed LoRA
+python download_optional_models.py --group detailers   # SAM ViT-B + Face, Eyeful Eyes, Hands, Feet YOLO
+python download_optional_models.py --group upscaler    # RealESRGAN_x2 (Zone 5)
+python download_optional_models.py --group all         # All 10 models above
+```
 
 ---
 
-## 3. User Manual
+## 4. User Manual & Golden 2-Switch Rule (`[2-8] WHICH` × `[2-7] WHEN`)
 
-### A. Basic Generation & How the Two Switches Work (**WHICH vs. WHEN**)
-> **Pure T2I Without Placeholder Images:** `Zone 2-B` (`LoadImage` + `VAEEncode` + `VAEEncodeForInpaint`) is **bypassed by default**, so pure T2I runs with zero missing-file errors even if `ComfyUI/input/example.png` does not exist. Toggle `Zone 2-B` **ON** in **Step A (Selective Zone Switch)** when using I2I, Inpaint, or Mode 4.
+* **`[2-8] Selective Zone ON/OFF`** chooses **WHICH** zones are active (`[4-1..4-5]`, `[Zone 5]`).
+* **`[2-7] 4-Stage Master Switch`** chooses **WHEN** to run Stage 1 vs. Saving vs. Polishing (`1: Fast Preview` → `2: Instant Save` → `3: Polish & Save` → `4: External Image`).
 
-* **Step A (`Selective Zone Switch`) = *WHICH* Tools to Equip** (`Zone 2-B` External Image, `Zone 4` Detailers, `Zone 5` Upscale).
-* **Step B (`4-Stage Preview & Polish Switch`) = *WHEN* to Run Them** (`1: Fast Preview` → `2: Instant Save` → `3: Polish Equipped` → `4: External Image`).
-
-1. **Pick a FLUX.1 Model & Prompt**: Select your FLUX.1 model in **Zone 1**, set your prompt, `FluxGuidance` (`2.0–2.5` soft natural light ↔ `3.5+` crisp contrast), and aspect ratio preset in **Zone 2**.
-2. **Draft Fast (`Mode 1: Fast Preview`)**: Leave the **Step B** switch on `1: [Fast Preview]` and click **Queue Prompt**. Only Stage 1 runs (`20 steps`, `CFG 1.0`, `euler / simple`); the result stays in RAM and appears in the preview monitor without cluttering `output/`.
-3. **Instant Save (`Mode 2: Instant Save`)**: When a draft looks great as-is, switch **Step B** to `2: [Instant Save]` and click **Queue Prompt** once. It skips sampling and detailers in `0.00s` and saves directly as `FLUX_Pro_Studio_*.png`.
-4. **Selective Polish (`Mode 3: Polish & Save`)**: If only the face, eyes, or hands need fixing (or you want a 1.5x upscale):
-   - In **Step A (Selective Zone Switch)**, enable only the Zone 4 / Zone 5 groups you want (and **Zone 4-0: SAM Masking** if you have `sam_vit_b_01ec64.pth` for contour masks).
-   - **Zone 4-5 (Optional Custom / NSFW Anatomy Detailer)**: Ships bypassed with a clean default detector (`face_yolov8m.pt`) so first runs never fail. To refine specialized NSFW anatomy or custom targets, drop your preferred YOLO bbox model into `ComfyUI/models/ultralytics/bbox/`, select it in Zone 4-5's detector node, and toggle `Zone 4-5` **ON** in Step A.
-   - Switch **Step B** to `3: [Polish & Save]` and click **Queue Prompt**.
-   - Compare Left (Stage 1 Draft) vs. Right (Polished Output) in **Zone 6 → Live A/B Slider Comparer**.
-5. **External Image Polish (`Mode 4: External Image`)**: Enable `Zone 2-B` in **Step A**, load any existing image in `LoadImage`, enable the desired Zone 4 / Zone 5 groups, set **Step B** to `4: [External Image]`, and queue.
-
-### B. Using Zone 2 Modes (`T2I / I2I / Inpaint`)
-* **`1: [T2I]`**: Generates from an empty 16-channel FLUX latent (`denoise = 1.0`). Keep `Zone 2-B` bypassed.
-* **`2: [I2I]`**: Enable `Zone 2-B` in **Step A**, load an image in `LoadImage`, and remix using `i2i_denoise` (default `0.65`).
-* **`3: [Inpaint]`**: Enable `Zone 2-B` in **Step A**, right-click `LoadImage` → **Open in MaskEditor**, paint your mask, save, and switch to `3: [Inpaint]`.
-
-### C. Optional 8-Step Speed / Turbo LoRAs
-The default workflow uses **20 steps** (`CFG 1.0`, `euler / simple`) so it works cleanly with any standard FLUX.1 model out of the box. If you want ~2.5x faster draft previews, drop any FLUX 8-step distillation/turbo LoRA into Zone 1 `Power Lora Loader` (follow that LoRA's recommended strength — typically `0.125–0.15` for Hyper-style LoRAs to avoid over-saturation) and lower Zone 3 `KSampler` steps to `8` (and Zone 5 `UltimateSDUpscale` steps to `8`).
-
-### D. Troubleshooting
-* **Missing-file error when enabling Zone 4 or Zone 5**: Run `python download_optional_models.py --list` to see which optional model is missing in `ComfyUI/models/`, or pick an already-installed detector/model in that node's dropdown.
-* **Enabled Zone 4 detailer without SAM**: Works fine if `Zone 4-0: SAM Masking` stays bypassed — `FaceDetailer` automatically falls back to bounding-box feathering.
-* **SageAttention error**: Keep `SageAttention Speed Patch` bypassed unless you specifically installed `sageattention`; even if enabled, `sage_fallback.py` automatically falls back to standard PyTorch attention.
+> **💡 Preview Storage & Accidental Skip Rescue (`ComfyUI/temp/` Tip)**  
+> `Mode 1 (Fast Preview)` keeps `ComfyUI/output/` clean by caching drafts in RAM and writing temporary PNGs only to **`ComfyUI/temp/`**. Forgot to save before rolling the next seed? **Do NOT restart ComfyUI yet** — copy and rescue any previous draft from **`ComfyUI/temp/`** before closing ComfyUI *(auto-cleaned on restart)*. Mode 2/3/4 final renders save cleanly as `FLUX_Pro_Studio_*.png`.
 
 ---
 
-## 4. Included Custom Nodes
+## 5. Included Custom Nodes (`FluxStudio*` + `WEB_DIRECTORY`)
 
-All 7 custom nodes use independent `FluxStudio*` class IDs so this pack installs cleanly alongside `ComfyUI-Krea2-Studio-Pack` and `ComfyUI-SDXL-Pro-Studio` with zero node name conflicts:
+All 7 custom nodes use independent `FluxStudio*` class IDs so this pack installs cleanly alongside `ComfyUI-Z-Image-Pro-Studio`, `ComfyUI-Krea2-Studio-Pack`, `ComfyUI-SDXL-Pro-Studio`, and `ComfyUI-Wan22-5B-Video-Studio`:
 
 * `FluxStudioModeSwitch` — Lazy T2I / I2I / Inpaint router
 * `FluxStudioResolutionSelector` — 13 presets + custom size (native 16-channel FLUX latent)
 * `FluxStudioPreviewPolishSwitch` — 4-stage Fast Preview / Instant Save / Polish / External Image router
 * `FluxStudioFinalSaveGate` — Lazy output gate for `SaveImage` and A/B Comparer
 * `FluxStudioDetailDaemonPatcher` — FLUX.1 Flow-Matching (`0..1`) Detail Daemon curve patcher
-* `FluxStudioQualityMaster` — Soft blend, fabric sharpen, and optical sensor grain finisher
+* `FluxStudioQualityMaster` — Soft blend (`0.25`), fabric sharpen, and optical sensor grain (`0.012`) finisher
 * `FluxStudioVRAMCleanup` — Built-in pass-through VRAM cleanup between passes
 
 ---
 
-## 5. Credits & Attribution
-
-This project is an integrated workflow rig and controller package built upon open-source work from the ComfyUI and FLUX communities:
-* **Black Forest Labs** — FLUX.1 architecture & `ae.safetensors`
-* **comfyanonymous** — ComfyUI core & repackaged FLUX text encoders (`CLIP-L`, `T5-XXL FP8`)
-* **city96** ([ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF))
-* **rgthree** ([rgthree-comfy](https://github.com/rgthree/rgthree-comfy)), **ltdrdata** ([ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack))
-* **kijai** ([ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes)), **ssitu** ([ComfyUI_UltimateSDUpscale](https://github.com/ssitu/ComfyUI_UltimateSDUpscale))
-* **xinntao / ai-forever** (Real-ESRGAN), **Bingsu** (ADetailer YOLO detectors), **Meta** (Segment Anything)
-
-## License
+## 6. Credits & License
+Built upon open-source work from **Black Forest Labs**, **comfyanonymous**, **ByteDance** (`Hyper-FLUX`), **city96** (`ComfyUI-GGUF`), **rgthree**, **ltdrdata** (`Impact-Pack`), **kijai** (`KJNodes`), **ssitu** (`UltimateSDUpscale`), **xinntao / ai-forever** (`Real-ESRGAN`), **Bingsu**, and **Meta** (`SAM`).  
 MIT License — see [LICENSE](LICENSE).
