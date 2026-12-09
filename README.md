@@ -123,3 +123,8 @@ All 7 custom nodes use independent `FluxStudio*` class IDs so this pack installs
 ## 6. Credits & License
 Built upon open-source work from **Black Forest Labs**, **comfyanonymous**, **ByteDance** (`Hyper-FLUX`), **city96** (`ComfyUI-GGUF`), **rgthree**, **ltdrdata** (`Impact-Pack`), **kijai** (`KJNodes`), **ssitu** (`UltimateSDUpscale`), **xinntao / ai-forever** (`Real-ESRGAN`), **Bingsu**, and **Meta** (`SAM`).  
 MIT License — see [LICENSE](LICENSE).
+
+---
+
+## Support & Community — Kama Pro Studio
+> ☕ **Support Kama Pro Studio:** If these free open-source workflows save you time, you can buy me a coffee at [**ko-fi.com/kamaprostudio**](https://ko-fi.com/kamaprostudio) or follow release updates and 2K previews on X [**@kamaprostudio**](https://x.com/kamaprostudio) — thank you for your support!
