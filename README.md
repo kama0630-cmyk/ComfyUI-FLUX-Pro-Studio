@@ -6,8 +6,7 @@ An integrated, model-agnostic ComfyUI studio rig, **1-Click LED Cockpit UI**, an
 
 Built on a symmetrical **48-Node, 10-Group** studio layout with a **Shared Context Bus (`201..206`)**, **4 In-Canvas Markdown Scrollbooks**, **1-Click LED Cockpit UI (`web/flux_studio_cockpit.js`)**, **4-Stage Fast Preview & Selective Polish**, **Flow-Matching Detail Daemon**, **5-part selective `FaceDetailer` refinement**, and a **1.5x full-frame refiner + quality finisher** — with embedded **`properties.models` 1-click auto-download links** on all 11 loaders so both beginners and power users with custom checkpoints/LoRAs can run with zero errors.
 
-> **Hardware Compatibility:** Runs on **any FLUX.1-capable GPU** (**8GB–12GB+ VRAM**; FP8 / BF16 / GGUF Q4–Q8 supported). All optional Zone 4 detailers (`[4-1..4-5]`) and Zone 5 (`1.5x Refiner`) start **bypassed by default** so Stage 1 stays fast and error-free on any card.  
-> **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
+> **Zero-Error First Run:** Model-agnostic FLUX.1 studio rig (FP8 / BF16 / GGUF Q4–Q8 supported). All optional Zone 4 detailers (`[4-1..4-5]`) and Zone 5 (`1.5x Refiner`) start **bypassed by default** so Stage 1 stays fast and error-free.  
 
 ## Visual Quick-Start (Zero-Error Setup in 3 Clicks)
 

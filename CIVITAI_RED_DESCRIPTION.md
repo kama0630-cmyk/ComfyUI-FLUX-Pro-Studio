@@ -1,7 +1,6 @@
 # FLUX Pro Studio — 1-Click LED Cockpit, 10-Group Context Bus & Flow-Matching Detail Daemon
 
-> **v2.0.0 Release (Final FLUX.1 Edition)** — Works on **any FLUX.1-capable GPU** (**8GB–12GB+ VRAM**; FP8 / BF16 / GGUF Q4–Q8 supported). Includes both **`.safetensors` (`FLUX_Pro_Studio_v2.0.json`)** and **`GGUF` (`FLUX_Pro_Studio_GGUF_v2.0.json`)** editions on a clean **48-node / 10-group Shared Context Bus** layout with **4 In-Canvas Markdown Scrollbooks**, **11-loader `properties.models` 1-click auto-download**, and all optional Zone 4 detailers & Zone 5 1.5x Refiner **bypassed by default** for zero-error first runs.  
-> **Verification Environment:** Tested and verified on **NVIDIA RTX 3080 Ti (12GB VRAM)**.
+> **v2.0.0 Release (Final FLUX.1 Edition)** — Model-agnostic FLUX.1 studio rig (FP8 / BF16 / GGUF Q4–Q8 supported). Includes both **`.safetensors` (`FLUX_Pro_Studio_v2.0.json`)** and **`GGUF` (`FLUX_Pro_Studio_GGUF_v2.0.json`)** editions on a clean **48-node / 10-group Shared Context Bus** layout with **4 In-Canvas Markdown Scrollbooks**, **11-loader `properties.models` 1-click auto-download**, and all optional Zone 4 detailers & Zone 5 1.5x Refiner **bypassed by default** for zero-error first runs.  
 
 ![FLUX Pro Studio V2.0](https://raw.githubusercontent.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio/main/assets/banner_flux_pro_studio.png)
 
